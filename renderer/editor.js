@@ -166,6 +166,7 @@ $('btn-back').onclick = () => { if (okToLeave()) location.href = 'index.html'; }
 $('btn-undo').onclick = () => editor && editor.UndoManager.undo();
 $('btn-redo').onclick = () => editor && editor.UndoManager.redo();
 $('btn-folder').onclick = () => wm.openFolder(folder);
+$('btn-designs').onclick = async () => { if (!dirty || await save()) location.href = 'preview.html?folder=' + encodeURIComponent(folder) + '&page=' + encodeURIComponent(page); };
 $('btn-preview').onclick = async () => { if (!dirty || await save()) wm.openBrowser(folder, page); };
 $('page-select').onchange = async (e) => {
   if (!okToLeave()) { e.target.value = page; return; }

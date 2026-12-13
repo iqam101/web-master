@@ -60,7 +60,7 @@ function schemaGraph(ctx, page) {
     graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: page.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   }
   if (page.post) {
-    graph.push({ '@type': 'BlogPosting', headline: page.post.title, description: page.post.intro, mainEntityOfPage: { '@id': `${url}#page` }, author: { '@id': `${base}/#business` }, publisher: { '@id': `${base}/#business` }, datePublished: ctx.today, dateModified: ctx.today, ...(page.post.image && { image: `${base}/${page.post.image}` }) });
+    graph.push({ '@type': 'BlogPosting', headline: page.post.title, description: page.post.intro, mainEntityOfPage: { '@id': `${url}#page` }, author: { '@id': `${base}/#business` }, publisher: { '@id': `${base}/#business` }, datePublished: ctx.today, dateModified: ctx.today, ...(page.post.image && { image: `${base}/${page.post.image}` }), ...(page.post.words && { wordCount: page.post.words }) });
   }
   return ld({ '@context': 'https://schema.org', '@graph': graph });
 }

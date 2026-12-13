@@ -1,0 +1,224 @@
+[
+ {
+  "slug": "what-to-do-if-your-phone-gets-wet",
+  "title": "What to do if your phone gets wet",
+  "intro": "The first few minutes make the biggest difference. Water itself is only part of the problem. The real damage comes from electricity flowing through a wet circuit and from corrosion that follows. Act quickly and calmly, and you give the phone its best chance.",
+  "sections": [
+   {
+    "h": "Switch it off",
+    "p": [
+     "Take the phone out of the liquid and power it down straight away. Do not plug it in to charge. If the screen has already gone dark, resist the urge to press buttons to see whether it still works. Every time current flows through wet components, there is a risk of a short circuit.",
+     "It is tempting to check that everything is fine, but a phone that seems to work while wet can fail hours or days later. Keeping it off until it has been properly dried and checked is the safest thing you can do."
+    ]
+   },
+   {
+    "h": "Dry the outside",
+    "p": [
+     "Remove the case and SIM tray and wipe away all visible water. Cases trap liquid against the phone, and an open SIM slot lets moisture escape. Use a soft, absorbent cloth or paper towel and pay attention to the ports, speaker grilles and buttons."
+    ],
+    "list": [
+     "Take off the case, screen protector and any accessories.",
+     "Remove the SIM tray and memory card, if there is one.",
+     "Dab the phone dry; avoid rubbing water into the openings.",
+     "Hold it with the charging port facing down and tap it gently against your palm.",
+     "Leave it in a dry, airy spot at room temperature."
+    ]
+   },
+   {
+    "h": "What not to do",
+    "p": [
+     "Several popular home remedies do more harm than good. Heat can warp seals, damage the screen and harm the battery. Shaking the phone hard or blowing into it can push liquid further inside. A bag of rice does little to draw moisture from inside a sealed phone, and can leave dust and starch in the ports."
+    ],
+    "list": [
+     "Do not use a hairdryer, oven, radiator or microwave.",
+     "Do not charge the phone or connect it to a computer.",
+     "Do not press buttons or keep switching it on to test it.",
+     "Do not push cotton buds or tissue into the ports.",
+     "Do not rely on rice as a fix."
+    ]
+   },
+   {
+    "h": "Why the type of liquid matters",
+    "p": [
+     "Clean tap water is the least harmful thing a phone can meet. Salt water is far more corrosive, and sugary drinks, coffee and soup leave a sticky residue that conducts electricity and attracts more moisture after the liquid has dried.",
+     "Whatever the liquid was, make a note of it and of how long the phone was exposed. This is useful information for a technician, because it affects how the inside needs to be cleaned and how urgently. Mention whether the phone was switched on at the time."
+    ]
+   },
+   {
+    "h": "Water resistant is not waterproof",
+    "p": [
+     "Many modern phones have a water resistance rating, and that helps with rain and brief splashes. It is not a guarantee. The rating is tested in fresh water under controlled conditions, and the seals wear with age, heat, drops and previous repairs.",
+     "A phone with a cracked screen or back, or a bent frame, has lost much of its protection. Treat any phone that has been submerged as potentially affected, whatever its rating says. The same goes for an older phone that has seen a few years of daily use."
+    ]
+   },
+   {
+    "h": "Protect your data",
+    "p": [
+     "If the phone still works after drying, back it up straight away. Corrosion develops slowly, and a phone that survives the first day can still fail later. Make sure your photos, contacts and messages are saved to a cloud account or a computer while you have the chance. If automatic backup was already switched on, most of your data is likely to be safe even if the phone is not."
+    ]
+   },
+   {
+    "h": "When to take it to a repair technician",
+    "p": [
+     "Liquid keeps corroding inside long after the outside is dry. A quick professional clean gives the best chance. A repair technician can open the phone, dry and clean the circuit board and check the battery and connectors, which is not something that can be done from the outside.",
+     "Take the phone in as soon as you can if it was fully submerged, if the liquid was anything other than clean water, or if you notice fogging under the camera lens, a flickering screen, muffled sound, charging problems or unusual heat. Leave it switched off on the way, and tell the technician exactly what happened."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Switch the phone off immediately and do not charge it.",
+   "Remove the case and SIM tray, dab it dry and leave it at room temperature.",
+   "Avoid heat, shaking and rice, which can make the damage worse.",
+   "Have a repair technician clean the inside promptly, especially after salt water or sugary drinks."
+  ]
+ },
+ {
+  "slug": "how-to-make-your-phone-battery-last-longer",
+  "title": "How to make your phone battery last longer",
+  "intro": "Batteries wear out, but good habits slow it down. There are two separate things to look after: how long the phone lasts on a single charge, and how many years the battery stays healthy. A few small changes help with both.",
+  "sections": [
+   {
+    "h": "How a phone battery ages",
+    "p": [
+     "A phone battery is a consumable part. Every time it is charged and discharged it loses a tiny amount of capacity, so after a few years it simply holds less energy than it did when new. This is normal chemistry and not a fault.",
+     "What you can influence is how quickly it happens. Heat, sitting at a completely full or completely empty charge for long periods, and heavy fast charging all speed up wear. Gentle, moderate use slows it down. The sections below cover each of these in turn."
+    ]
+   },
+   {
+    "h": "Avoid extremes of temperature",
+    "p": [
+     "Heat is the biggest enemy of a battery. Keep the phone out of hot cars and direct sun, and do not leave it on a dashboard, a windowsill or a radiator. If the phone feels hot while charging, take it out of its case and move it to a cooler, harder surface. Avoid charging it under a pillow or duvet.",
+     "Cold has a different effect. In very low temperatures a battery may drain quickly or the phone may shut down, but this is usually temporary and recovers once the phone warms up. Let a very cold phone return to room temperature before you charge it."
+    ]
+   },
+   {
+    "h": "Charge it gently",
+    "p": [
+     "Do not always run it flat. Topping up through the day is gentler than running to zero and then charging to full. Modern batteries have no memory effect, so there is nothing to gain from draining them completely. An occasional full charge does no harm.",
+     "Many phones now include an optimised or adaptive charging setting that learns your routine and holds the charge below full until shortly before you usually unplug. Switch it on if your phone has it. Some also let you set a charge limit below full."
+    ],
+    "list": [
+     "Plug in for short top-ups whenever it is convenient.",
+     "Turn on optimised or adaptive charging in the battery settings.",
+     "Use a good-quality charger and cable that suit your phone.",
+     "Save fast charging for when you need it and use a slower charger overnight.",
+     "If storing a phone for months, leave it about half charged and switched off."
+    ]
+   },
+   {
+    "h": "Make each charge go further",
+    "p": [
+     "The screen is usually the largest drain on a phone, followed by apps that work in the background and by the radios searching for a signal. A few settings make a noticeable difference without changing how you use the phone."
+    ],
+    "list": [
+     "Lower the screen brightness or use automatic brightness.",
+     "Shorten the time before the screen locks itself.",
+     "Use dark mode if your phone has an OLED screen.",
+     "Limit background activity and location access for apps that do not need it.",
+     "Switch on low power mode when you know it will be a long day.",
+     "Use wifi where it is available, as a weak mobile signal drains the battery."
+    ]
+   },
+   {
+    "h": "Find out what is using the power",
+    "p": [
+     "Your phone keeps a record of which apps have used the most battery. Look in the battery section of the settings. If one app is far ahead of the others and you barely use it, restrict its background activity, update it or remove it.",
+     "Keep the phone's software up to date as well, since updates often include fixes for battery drain. If the drain started suddenly, a simple restart is worth trying before anything else. It clears any stuck background processes and takes only a minute."
+    ]
+   },
+   {
+    "h": "Check battery health",
+    "p": [
+     "Most phones can show an estimate of battery health or maximum capacity in the settings. If capacity has dropped a long way, a new battery makes an old phone feel new. A worn battery also explains sudden shutdowns, a phone that slows down under load, or a charge level that jumps around."
+    ]
+   },
+   {
+    "h": "When to see a repair technician",
+    "p": [
+     "If the phone no longer lasts the day despite sensible settings, shuts down with charge still showing, or becomes unusually hot in normal use, have the battery tested by a repair technician. A replacement is often a quick repair and costs far less than a new phone.",
+     "One sign needs immediate attention. If the screen or back is lifting, the case no longer fits, or the phone looks swollen, the battery may be expanding. Stop using and charging it, do not press on it or try to open it yourself, and take it to a technician promptly."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Keep the phone away from heat, especially while it is charging.",
+   "Top up little and often and switch on optimised charging; avoid running the battery flat.",
+   "Lower screen brightness and limit background apps to stretch each charge.",
+   "Have the battery tested if the phone shuts down early, and stop using it if it looks swollen."
+  ]
+ },
+ {
+  "slug": "how-to-prepare-your-phone-for-a-repair",
+  "title": "How to prepare your phone for a repair",
+  "intro": "A few minutes of preparation before you hand your phone over protects your data and helps the repair go smoothly. It also means that if anything unexpected is found, you have lost nothing that matters.",
+  "sections": [
+   {
+    "h": "Back up first",
+    "p": [
+     "Most repairs do not affect your data, but a backup is your safety net. A phone that has been dropped or got wet can fail further without warning, and some faults can only be fixed by resetting the device. If the phone still switches on, back it up before you do anything else.",
+     "Use the built-in cloud backup or connect the phone to a computer, and let it finish completely. Then check that the backup really exists and when it was last completed. Do not simply assume it worked. A backup that stopped halfway is easy to miss."
+    ],
+    "list": [
+     "Photos and videos.",
+     "Contacts and calendars.",
+     "Message history, including chat apps that keep their own backups.",
+     "Notes, documents and voice recordings.",
+     "Authenticator apps and saved passes or tickets."
+    ]
+   },
+   {
+    "h": "If the screen is broken",
+    "p": [
+     "A cracked or blank screen makes a backup harder, but often not impossible. If automatic cloud backup was already switched on, connect the phone to power and wifi and leave it for a while. It may complete a backup on its own. A computer the phone already trusts may also be able to copy it without you touching the screen.",
+     "If neither works, tell the technician that the data matters to you before any work begins, so they can take that into account. In many cases, fitting a working screen is enough to get back into the phone and copy everything off it."
+    ]
+   },
+   {
+    "h": "Know your account details",
+    "p": [
+     "Make sure you know the email address and password for the account your phone is signed in to. Modern phones are locked to their owner's account as an anti-theft measure, and you may need to sign in again after certain repairs or a reset.",
+     "Check too that you can still receive sign-in codes while the phone is away. If codes are sent to the phone being repaired, set up another method first or keep your SIM card in a spare handset. Banking and email are the ones people most often get caught out by."
+    ]
+   },
+   {
+    "h": "Prepare the phone itself",
+    "p": [
+     "The technician needs the bare phone and nothing else. Removing accessories avoids anything being mislaid and makes it easier to inspect the device properly. Give the phone a quick wipe as well, since dirt and old adhesive can hide cracks and damage."
+    ],
+    "list": [
+     "Remove the case and any attached card holder or grip.",
+     "Take out your SIM card and memory card, unless the fault involves them.",
+     "Charge the phone if it will take a charge, so it can be tested.",
+     "Sign out of or lock sensitive apps such as banking, if you prefer.",
+     "Ask whether the device-finding feature needs to be switched off for your repair."
+    ]
+   },
+   {
+    "h": "Describe the fault clearly",
+    "p": [
+     "A good description saves time and leads to a more accurate diagnosis. Explain what the phone does or does not do, when it started and whether anything happened beforehand, such as a drop, a spill or a software update. Be honest about liquid and knocks. A technician is not there to judge, and knowing the cause points them to the right place.",
+     "Faults that come and go are the hardest to find. If you can, take a short video with another device when the problem appears, and note what you were doing at the time. Even a rough pattern is a useful clue for the technician."
+    ]
+   },
+   {
+    "h": "Questions worth asking",
+    "p": [
+     "Before agreeing to a repair, make sure you understand what will be done. Ask how long it is likely to take, what kind of replacement parts will be used, whether the repair could affect water resistance, and what happens if a further problem is found once the phone is opened. Ask whether you will need to share your passcode for testing, and if you would prefer not to, say so."
+    ]
+   },
+   {
+    "h": "When to go straight to a repair technician",
+    "p": [
+     "Preparation is worth doing, but not at the cost of safety or further damage. If the phone is swollen, very hot, smells of burning or has been in liquid, do not charge it or spend time trying to back it up. Switch it off and take it to a repair technician as it is.",
+     "The same applies to badly shattered glass, which can cut fingers and shed fragments. Cover the screen with clear tape and bring it in. A technician can advise on the safest way to recover your data and repair the device."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Back up the phone and confirm that the backup completed before handing it over.",
+   "Make sure you know your account password and can still receive sign-in codes.",
+   "Remove the case, SIM and memory card, and describe the fault honestly and specifically.",
+   "If the phone is swollen, hot or wet, skip the preparation and take it in switched off."
+  ]
+ }
+]

@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { pickPreset } = require('./presets');
-const { pickDesign, HERO_CSS } = require('./designs');
+const { pickDesign, pickPalette, HERO_CSS } = require('./designs');
 const { ICONS, icon, WA_ICON } = require('./icons');
 const logo = require('./logo');
 const seo = require('./seo');
@@ -133,10 +133,25 @@ svg{width:1.15em;height:1.15em;flex:none}
 .facts dt{font-weight:700;color:var(--ink)}
 .facts dd{margin:0}
 
-.rating{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;justify-content:center;text-align:center}
-.rating__score{font-family:var(--head);font-size:4rem;font-weight:700;color:#fff;line-height:1}
-.stars{color:var(--accent);display:flex;gap:.2rem;justify-content:center}
+.reviews{background:var(--dark);color:#fff;padding:1.6rem 0}
+.reviews__row{display:flex;align-items:center;justify-content:center;gap:1rem 1.6rem;flex-wrap:wrap}
+.reviews__text{margin:0;font-family:var(--head);font-weight:700;font-size:1.25rem;color:#fff}
+.reviews__link{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.reviews__link:hover{color:var(--accent)}
+.stars{position:relative;display:inline-flex;color:var(--accent);line-height:0}
 .stars svg{width:26px;height:26px;fill:currentColor}
+.stars__off{display:flex;opacity:.28}
+.stars__on{position:absolute;left:0;top:0;bottom:0;display:flex;overflow:hidden}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,17vw,220px);gap:1rem}
+.gallery figure{margin:0;border-radius:var(--radius);overflow:hidden;background:var(--soft)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery--4 figure:first-child{grid-column:span 2;grid-row:span 2}
+.gallery--4 figure:nth-child(4){grid-column:span 2}
+.gallery--3{grid-template-columns:2fr 1fr}
+.gallery--3 figure:first-child{grid-row:span 2}
+.gallery--2{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(200px,28vw,340px)}
 
 .faq{max-width:800px;margin-inline:auto;display:grid;gap:.8rem}
 .faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.4rem;transition:border-color .2s}
@@ -164,7 +179,17 @@ svg{width:1.15em;height:1.15em;flex:none}
 .map{border:0;width:100%;height:380px;border-radius:var(--radius);margin-top:2.5rem}
 
 .post{max-width:760px;margin-inline:auto}
-.post h2{font-size:1.6rem;margin-top:2rem}
+.post h2{font-size:1.6rem;margin-top:2.2rem}
+.post__meta{color:var(--muted);font-size:.92rem;margin:0 0 1.2rem}
+.post ul{padding-left:1.2rem;margin:0 0 1.2em;display:grid;gap:.45rem}
+.post li::marker{color:var(--brand)}
+.takeaways{background:var(--soft);border-left:4px solid var(--brand);border-radius:var(--radius);padding:1.4rem 1.6rem;margin:2.4rem 0 0}
+.takeaways h2{margin:0 0 .6rem;font-size:1.25rem}
+.takeaways ul{margin:0}
+.post__more{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}
+.post__more h2{margin-top:0}
+.post__more ul{list-style:none;padding:0}
+.post__more a{font-weight:700}
 .post__cover{border-radius:20px;overflow:hidden;margin-bottom:2rem;aspect-ratio:16/8;background:var(--soft)}
 .post__cover img{width:100%;height:100%;object-fit:cover}
 
@@ -195,6 +220,8 @@ svg{width:1.15em;height:1.15em;flex:none}
 ${HERO_CSS}
 @media (max-width:960px){
   .grid--3,.grid--4,.strip__grid{grid-template-columns:repeat(2,1fr)}
+  .gallery,.gallery--3{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(130px,36vw,260px)}
+  .gallery figure{grid-column:auto!important;grid-row:auto!important}
   .split,.contact-grid,.footer__grid{grid-template-columns:1fr}
   .nav-toggle{display:inline-flex}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);flex-direction:column;align-items:stretch;padding:1rem 1.25rem 1.5rem;border-bottom:1px solid var(--line);gap:1rem}
@@ -267,6 +294,9 @@ function mergeContent(preset, content) {
 function build(details, opts = {}, img = {}) {
   const d = details;
   const preset = mergeContent(pickPreset(d, opts.niche), opts.content);
+  // Full-length articles for the niche, unless the AI wrote its own.
+  if (!(opts.content && Array.isArray(opts.content.posts) && opts.content.posts.length)) preset.posts = libraryPosts(preset.key) || preset.posts;
+  preset.palette = pickPalette(opts.palette) || preset.palette;
   const design = pickDesign(opts.design);
   const fonts = design.fonts || preset.fonts;
   const imgMeta = opts.imgMeta || {};
@@ -437,19 +467,40 @@ ${wa ? `<a class="wa-float" href="${esc(wa)}" target="_blank" rel="noopener" ari
   </div>
 </section>`;
 
-  const ratingBlock = d.rating && d.reviews ? `
-<section class="section section--dark">
+  // One slim line: the stars and the score, with a link to the reviews themselves.
+  const score = Math.max(0, Math.min(5, parseFloat(String(d.rating || '').replace(',', '.')) || 0));
+  const starRow = Array(5).fill(`<svg viewBox="0 0 24 24">${ICONS.star}</svg>`).join('');
+  const ratingBlock = score ? `
+<section class="reviews">
   <div class="wrap">
-    <div class="rating reveal">
-      <div class="rating__score">${esc(d.rating)}</div>
-      <div>
-        <div class="stars">${Array(5).fill(`<svg viewBox="0 0 24 24">${ICONS.star}</svg>`).join('')}</div>
-        <h2 style="margin:.4rem 0 .2rem">Rated ${esc(d.rating)} out of 5 on Google</h2>
-        <p style="margin:0">Based on ${esc(d.reviews)} customer reviews.${d.maps ? ` <a href="${esc(d.maps)}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Read them on Google</a>` : ''}</p>
-      </div>
+    <div class="reviews__row reveal">
+      <div class="stars" role="img" aria-label="${score} out of 5 stars"><div class="stars__off">${starRow}</div><div class="stars__on" style="width:${(score / 5 * 100).toFixed(1)}%">${starRow}</div></div>
+      <p class="reviews__text">${score} on Google</p>
+      ${d.maps ? `<a class="reviews__link" href="${esc(d.maps)}" target="_blank" rel="noopener">Read our reviews</a>` : ''}
     </div>
   </div>
 </section>` : '';
+
+  // Extra photos for the niche, shown as a gallery on the home page.
+  const shots = ['g1', 'g2', 'g3', 'g4'].filter((k) => img[k]);
+  const galleryTitle = isMenu ? ['Take a look', 'A look inside'] : /^(dental|medical|vet)$/.test(preset.key) ? ['Our practice', 'A look inside'] : ['Our work', 'A look at what we do'];
+  const galleryBlock = shots.length >= 2 ? `
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="section-head center reveal"><span class="eyebrow">${galleryTitle[0]}</span><h2>${galleryTitle[1]}</h2></div>
+    <div class="gallery gallery--${shots.length} reveal">
+      ${shots.map((k) => `<figure>${imgTag(k, (opts.imgAlt && opts.imgAlt[k]) || preset.label + (city ? ' in ' + city : ''), 'loading="lazy"')}</figure>`).join('\n      ')}
+    </div>
+  </div>
+</section>` : '';
+
+  // Articles: a section is [heading, text] (short form) or { h, p: [...], list: [...] } (long form).
+  const sectionHtml = (s) => {
+    const sec = Array.isArray(s) ? { h: s[0], p: [s[1]] } : s;
+    const paras = (Array.isArray(sec.p) ? sec.p : [sec.p]).filter(Boolean);
+    return `<h2>${esc(sec.h)}</h2>\n      ${paras.map((x) => `<p>${esc(x)}</p>`).join('\n      ')}${Array.isArray(sec.list) && sec.list.length ? `\n      <ul>${sec.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
+  };
+  const postWords = (p) => JSON.stringify([p.intro, p.sections, p.takeaways || []]).split(/\s+/).length;
 
   const faqBlock = `
 <section class="section section--soft" id="faq">
@@ -543,6 +594,7 @@ ${hero}
     </div>
   </div>
 </section>
+${galleryBlock}
 ${ratingBlock}
 ${faqBlock}
 ${cta}`, { pageFaqs: faqs });
@@ -586,7 +638,7 @@ ${cta}`, { crumbs: [[svcNav, 'services.html']], pageDesc: `${isMenu ? 'On the me
         </ul>
         ${callBtn('btn--primary')}
       </div>
-      <div class="split__img reveal">${imgTag('about', 'About ' + name, 'loading="lazy"')}</div>
+      <div class="split__img reveal">${imgTag(img.g4 ? 'g4' : 'about', 'About ' + name, 'loading="lazy"')}</div>
     </div>
   </div>
 </section>
@@ -598,7 +650,6 @@ ${cta}`, { crumbs: [[svcNav, 'services.html']], pageDesc: `${isMenu ? 'On the me
     </dl>
   </div>
 </section>
-${ratingBlock}
 ${cta}`, { crumbs: [['About', 'about.html']], type: 'AboutPage', pageDesc: `About ${name}, ${/^[aeiou]/i.test(preset.label) ? 'an' : 'a'} ${preset.label.toLowerCase()}${city ? ' in ' + city : ''}. ${preset.why.map((w) => w[0]).join(', ')}.`.slice(0, 158) });
 
   const waBtn = wa ? `<a class="btn btn--wa" href="${esc(wa)}" target="_blank" rel="noopener">${WA_ICON} Message on WhatsApp</a>` : '';
@@ -630,13 +681,14 @@ ${cta}`, { crumbs: [['About', 'about.html']], type: 'AboutPage', pageDesc: `Abou
 </section>`, { crumbs: [['Contact', 'contact.html']], type: 'ContactPage', pageDesc: `Contact ${name}${city ? ' in ' + city : ''}${d.phone ? ' on ' + d.phone : ''}.` });
 
   if (hasBlog) {
-    const covers = ['feature', 'about', 'hero'];
+    const covers = ['g1', 'g2', 'g3', 'feature', 'about', 'hero'].filter((k) => img[k]);
+    const cover = (i) => covers[i % (covers.length || 1)];
     files['blog.html'] = page('blog.html', `Blog | ${name}`, `${pageHero('Advice & news', 'Helpful guides from our team.', 'Blog')}
 <section class="section">
   <div class="wrap">
     <div class="grid grid--3">
       ${preset.posts.map((p, i) => `<article class="card reveal">
-        ${img[covers[i % 3]] ? `<a class="card__img" href="blog/${p.slug}.html" tabindex="-1" aria-hidden="true">${imgTag(covers[i % 3], '', 'loading="lazy"')}</a>` : ''}
+        ${img[cover(i)] ? `<a class="card__img" href="blog/${p.slug}.html" tabindex="-1" aria-hidden="true">${imgTag(cover(i), '', 'loading="lazy"')}</a>` : ''}
         <h3><a href="blog/${p.slug}.html" style="color:inherit">${esc(p.title)}</a></h3>
         <p>${esc(p.intro)}</p>
         <a class="card__link" href="blog/${p.slug}.html">Read article ${icon('arrow')}</a>
@@ -650,14 +702,17 @@ ${cta}`, { crumbs: [['Blog', 'blog.html']], type: 'CollectionPage', pageDesc: `A
 <section class="section">
   <div class="wrap">
     <article class="post">
-      ${img[covers[i % 3]] ? `<div class="post__cover">${imgTag(covers[i % 3], p.title)}</div>` : ''}
+      ${img[cover(i)] ? `<div class="post__cover">${imgTag(cover(i), p.title)}</div>` : ''}
+      <p class="post__meta">${Math.max(1, Math.round(postWords(p) / 220))} minute read &middot; By ${esc(name)}</p>
       <p class="lead">${esc(p.intro)}</p>
-      ${p.sections.map(([h, t]) => `<h2>${esc(h)}</h2>\n      <p>${esc(t)}</p>`).join('\n      ')}
+      ${p.sections.map(sectionHtml).join('\n      ')}
+      ${Array.isArray(p.takeaways) && p.takeaways.length ? `<div class="takeaways"><h2>Key points</h2><ul>${p.takeaways.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${preset.posts.length > 1 ? `<div class="post__more"><h2>More articles</h2><ul class="ticks">${preset.posts.filter((o) => o !== p).map((o) => `<li>${icon('arrow')}<a href="${o.slug}.html">${esc(o.title)}</a></li>`).join('')}</ul></div>` : ''}
       <p style="margin-top:2.5rem"><a class="btn btn--outline" href="{{root}}blog.html">Back to all articles</a></p>
     </article>
   </div>
 </section>
-${cta}`, { depth: 1, pageDesc: p.intro.slice(0, 158), crumbs: [['Blog', 'blog.html'], [p.title, `blog/${p.slug}.html`]], post: { title: p.title, intro: p.intro, image: img[covers[i % 3]] } });
+${cta}`, { depth: 1, pageDesc: p.intro.slice(0, 158), crumbs: [['Blog', 'blog.html'], [p.title, `blog/${p.slug}.html`]], post: { title: p.title, intro: p.intro, image: img[cover(i)], words: postWords(p) } });
     });
   }
 
@@ -689,12 +744,38 @@ function libraryCredits() {
   try { return JSON.parse(fs.readFileSync(path.join(LIBRARY, 'credits.json'), 'utf8')); } catch { return {}; }
 }
 
+function libraryPosts(key) {
+  try {
+    const posts = JSON.parse(fs.readFileSync(path.join(LIBRARY, 'posts', key + '.json'), 'utf8'));
+    return Array.isArray(posts) && posts.length ? posts : null;
+  } catch { return null; }
+}
+
+// What to search for when a niche has no bundled photos: the business's own category first.
+function photoQueries(preset, details) {
+  const queries = { ...preset.images };
+  const cat = String(details.category || '').replace(/[^\p{L}\p{N} &-]/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  if ((preset.key === 'generic' || preset.key === 'trades') && cat) {
+    Object.assign(queries, { hero: cat, about: cat + ' work', feature: cat + ' service' });
+  }
+  const topic = (preset.key === 'generic' || preset.key === 'trades') && cat ? cat : preset.images.hero;
+  const extra = [queries.about, queries.feature, topic + ' tools', topic];
+  ['g1', 'g2', 'g3', 'g4'].forEach((slot, i) => { if (!queries[slot]) queries[slot] = extra[i]; });
+  return queries;
+}
+
 // Use the bundled photos where the niche has them, and search online only for what is missing.
-async function fetchImages(preset, dir, log) {
+// Returns { img: { slot: path }, alt: { slot: text } }.
+async function fetchImages(preset, details, dir, log) {
   const img = {};
+  const alt = {};
   const credits = [];
   const bundled = libraryCredits()[preset.key] || {};
-  await Promise.all(Object.entries(preset.images).map(async ([slot, query]) => {
+  const queries = photoQueries(preset, details);
+  const taken = new Set(); // one photo is never used for two slots
+  const hasLibrary = Object.keys(bundled).length > 0;
+  // Slots are filled one after another so a photo already used can be skipped.
+  for (const [slot, query] of Object.entries(queries)) {
     if (bundled[slot]) {
       try {
         const rel = `assets/img/photos/${slot}.jpg`;
@@ -702,35 +783,41 @@ async function fetchImages(preset, dir, log) {
         await fs.promises.mkdir(path.join(dir, 'assets/img/photos'), { recursive: true });
         await fs.promises.writeFile(path.join(dir, rel), data);
         img[slot] = rel;
+        if (bundled[slot].alt) alt[slot] = bundled[slot].alt;
         credits.push(creditLine(rel, bundled[slot]));
-        return;
+        continue;
       } catch (_) { /* fall back to an online search */ }
     }
+    // A niche with its own library keeps to it: gallery slots are not filled with guesses from a search.
+    if (hasLibrary && /^g\d$/.test(slot)) continue;
     try {
       // Commons search needs every word to match, so retry with a shorter query.
-      let results = await searchImages(query, { limit: 3 });
-      if (!results.length) results = await searchImages(query.split(' ').slice(0, 2).join(' '), { limit: 3 });
-      if (!results.length) results = await searchImages(query.split(' ')[0], { limit: 3 });
-      for (const r of results) {
+      let results = await searchImages(query, { limit: 8 });
+      if (results.length < 2) results = results.concat(await searchImages(query.split(' ').slice(0, 2).join(' '), { limit: 8 }));
+      if (!results.length) results = await searchImages(query.split(' ')[0], { limit: 8 });
+      let done = false;
+      for (const r of results.filter((x) => !taken.has(x.source))) {
         const rel = `assets/img/photos/${slot}.jpg`;
         try {
           await downloadImage(r.url, dir, rel);
           img[slot] = rel;
+          taken.add(r.source);
           credits.push(creditLine(rel, r));
           log(`Photo added: ${slot}`);
-          return;
+          done = true;
+          break;
         } catch (_) { /* try the next result */ }
       }
-      log(`No suitable photo found for "${query}"`);
+      if (!done && !/^g\d$/.test(slot)) log(`No suitable photo found for "${query}"`);
     } catch (e) {
       log(`Photo search skipped (${e.message})`);
     }
-  }));
+  }
   if (credits.length) {
     await fs.promises.writeFile(path.join(dir, 'assets/img/CREDITS.txt'),
       'Photo credits (Wikimedia Commons). Check each licence before publishing a site commercially.\n\n' + credits.join('\n'));
   }
-  return img;
+  return { img, alt };
 }
 
 // opts: niche, design, logo, siteUrl, blog, whatsapp, photos, content (AI-written wording).
@@ -739,12 +826,12 @@ async function generateTemplateSite(details, dir, opts = {}, log = () => {}) {
   const design = pickDesign(opts.design);
   log(`Using the "${preset.label}" content with the "${design.label}" design`);
   await fs.promises.mkdir(path.join(dir, 'assets/img'), { recursive: true });
-  const img = opts.photos === false ? {} : await fetchImages(preset, dir, log);
+  const { img, alt: imgAlt } = opts.photos === false ? { img: {}, alt: {} } : await fetchImages(preset, details, dir, log);
   if (Object.keys(img).length) log(`Photos added: ${Object.keys(img).length}`);
   const imgMeta = await optimiseImages(dir, img, log);
   const fonts = design.fonts || preset.fonts;
   const fontCss = opts.localFonts === false ? '' : await localFonts(dir, [fonts.head, fonts.body], log);
-  const { files, base } = build(details, { ...opts, imgMeta, fontCss }, img);
+  const { files, base } = build(details, { ...opts, imgMeta, imgAlt, fontCss }, img);
   for (const [rel, content] of Object.entries(files)) {
     const target = path.join(dir, rel);
     await fs.promises.mkdir(path.dirname(target), { recursive: true });
@@ -756,4 +843,72 @@ async function generateTemplateSite(details, dir, opts = {}, log = () => {}) {
   return Object.keys(files);
 }
 
-module.exports = { generateTemplateSite, build };
+// ---------- restyle: switch an existing site to another design or colour scheme ----------
+function balancedDiv(html, from) {
+  const re = /<\/?div\b[^>]*>/g;
+  re.lastIndex = from;
+  let depth = 0;
+  for (let m; (m = re.exec(html));) {
+    depth += m[0][1] === '/' ? -1 : 1;
+    if (depth === 0) return re.lastIndex;
+  }
+  return -1;
+}
+// The home page hero is laid out differently by each design; the words and the photo are kept.
+function reshapeHero(html, wanted) {
+  const re = /<section\b[^>]*\bclass="([^"]*)"[^>]*>/g;
+  for (let m; (m = re.exec(html));) {
+    const classes = m[1].split(/\s+/);
+    if (!classes.includes('hero') || classes.includes('page-hero')) continue;
+    const end = html.indexOf('</section>', m.index);
+    if (end < 0) return html;
+    const inner = html.slice(m.index, end);
+    const cStart = inner.search(/<div\b[^>]*\bclass="[^"]*\bhero__content\b/);
+    if (cStart < 0) return html;
+    const cEnd = balancedDiv(inner, cStart);
+    if (cEnd < 0) return html;
+    const content = inner.slice(cStart, cEnd);
+    const photo = (inner.replace(content, '').match(/<img\b[^>]*>/) || [''])[0];
+    const variant = photo ? wanted : (wanted === 'overlay' || wanted === 'center' ? wanted : 'plain');
+    const bg = photo ? `<div class="hero__bg">${photo}</div>` : '';
+    const section = {
+      overlay: `<section class="hero">\n  ${bg}\n  <div class="wrap">\n    ${content}\n  </div>\n`,
+      center: `<section class="hero hero--center">\n  ${bg}\n  <div class="wrap">\n    ${content}\n  </div>\n`,
+      split: `<section class="hero hero--split">\n  <div class="wrap hero__grid">\n    ${content}\n    <div class="hero__media">${photo}</div>\n  </div>\n`,
+      plain: `<section class="hero hero--plain">\n  <div class="wrap">\n    ${content}\n  </div>\n  ${photo ? `<div class="hero__banner">${photo}</div>` : ''}\n`,
+    }[variant];
+    return html.slice(0, m.index) + section + html.slice(end);
+  }
+  return html;
+}
+
+const isTemplateSite = (dir) => { try { return /<body\b[^>]*\bclass="[^"]*\bt-[a-z]+\b/.test(fs.readFileSync(path.join(dir, 'index.html'), 'utf8')); } catch { return false; } };
+
+// Applies a design and colour scheme to a site that was built from a template. Text, photos and
+// any edits made in the editor stay as they are: only the stylesheet, fonts and hero layout change.
+async function restyle(dir, { details = {}, niche, design: designKey, palette: paletteKey, base } = {}, log = () => {}) {
+  if (!isTemplateSite(dir)) throw new Error('This site was not built from a design template, so its design cannot be switched here.');
+  const preset = pickPreset(details, niche);
+  const palette = pickPalette(paletteKey) || (base && base.palette) || preset.palette;
+  const design = pickDesign(designKey);
+  const fonts = design.fonts || (base && base.fonts) || preset.fonts;
+  const families = [...new Set([fonts.head, fonts.body])];
+  const link = `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f.replace(/ /g, '+')}:wght@400;500;600;700;800`).join('&')}&display=swap`;
+  // Offline: the stylesheet pulls the fonts from Google instead.
+  const fontCss = (await localFonts(dir, families, log)) || `@import url("${link}");\n`;
+  await fs.promises.mkdir(path.join(dir, 'assets/css'), { recursive: true });
+  await fs.promises.writeFile(path.join(dir, 'assets/css/style.css'), css(palette, fonts, design, fontCss), 'utf8');
+  for (const rel of seo.htmlFiles(dir)) {
+    const file = path.join(dir, rel);
+    let html = await fs.promises.readFile(file, 'utf8');
+    const before = html;
+    html = html.replace(/(<body\b[^>]*\bclass="[^"]*)\bt-[a-z]+\b/, `$1t-${design.key}`)
+      .replace(/(<meta name="theme-color" content=")[^"]*/, `$1${palette.ink}`)
+      .replace(/https:\/\/fonts\.googleapis\.com\/css2\?[^"]+/, link.replace(/&/g, '&amp;'));
+    if (rel === 'index.html') html = reshapeHero(html, design.hero);
+    if (html !== before) await fs.promises.writeFile(file, html, 'utf8');
+  }
+  return { design: design.key, palette: pickPalette(paletteKey) ? paletteKey : '' };
+}
+
+module.exports = { generateTemplateSite, build, restyle, isTemplateSite };

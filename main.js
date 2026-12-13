@@ -5,12 +5,12 @@ const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
 const { safeJoin } = require('./src/images');
-const { generateTemplateSite } = require('./src/generator/template');
+const { generateTemplateSite, restyle, isTemplateSite } = require('./src/generator/template');
 const { nicheList, pickPreset } = require('./src/generator/presets');
 const { generateAiSite } = require('./src/generator/ai');
 const { PROVIDERS, listModels, chat, friendlyError } = require('./src/generator/providers');
 const { writeContent } = require('./src/generator/content-ai');
-const { designList } = require('./src/generator/designs');
+const { designList, paletteList, pickPalette } = require('./src/generator/designs');
 const { STACKS, exportAstro } = require('./src/generator/stack');
 const { runResearch, reportHtml } = require('./src/research');
 const seo = require('./src/generator/seo');
@@ -81,7 +81,8 @@ function saveSiteMeta(folder, patch) {
 function logoFiles(meta, id) {
   if (!id || !meta.details || !meta.details.name) return {};
   const preset = pickPreset(meta.details, (meta.options || {}).niche);
-  return { logoSvg: logo.mark(id, meta.details.name, preset.palette, preset.key), logoLockup: logo.lockup(id, meta.details.name, preset.palette, preset.key) };
+  const palette = pickPalette((meta.options || {}).palette) || preset.palette;
+  return { logoSvg: logo.mark(id, meta.details.name, palette, preset.key), logoLockup: logo.lockup(id, meta.details.name, palette, preset.key) };
 }
 let astroTimer = null;
 function queueAstro(folder) {
@@ -178,7 +179,7 @@ function registerIpc() {
       outputDir: s.outputDir, model: s.model, models: MODELS, hasKey: !!apiKey(), serverBase: `http://127.0.0.1:${port}`,
       provider: s.provider,
       providers: Object.entries(PROVIDERS).map(([id, p]) => { const c = providerCfg(id); return { id, label: p.label, keyHelp: p.keyHelp, hasKey: !!c.key, model: c.model, base: c.base, fixedBase: !!p.fixedBase || id === 'anthropic', models: p.models || null }; }),
-      designs: designList(), stacks: STACKS,
+      designs: designList(), palettes: paletteList(), stacks: STACKS,
       niches: nicheList(), hasUpdateToken: !!updateToken(), autoCheck: s.autoCheck, version: app.getVersion(), packaged: app.isPackaged, repo: `${REPO.owner}/${REPO.repo}`,
     };
   });
@@ -278,7 +279,7 @@ function registerIpc() {
     const preset = m.details ? pickPreset(m.details, (m.options || {}).niche) : null;
     return {
       config: m.config || {}, research: m.research || null, mode: m.mode || '',
-      logos: preset && /class="[^"]*\blogo__mark\b/.test(home) ? logo.variants(m.details.name, preset.palette, preset.key) : [],
+      logos: preset && /class="[^"]*\blogo__mark\b/.test(home) ? logo.variants(m.details.name, pickPalette((m.options || {}).palette) || preset.palette, preset.key) : [],
       astro: fs.existsSync(astroDir(folder)) ? astroDir(folder) : '', placeholder: !seo.normaliseUrl((m.config || {}).siteUrl),
       files: ['sitemap.xml', 'robots.txt', 'llms.txt'].filter((f) => fs.existsSync(path.join(dir, f))),
     };
@@ -296,6 +297,41 @@ function registerIpc() {
     saveSiteMeta(folder, { config: next });
     if (next.logo !== prev.logo) queueThumb(folder, true);
     if (next.stack === 'astro') await exportAstro(siteDir(folder), astroDir(folder), { name: folder, siteUrl: seo.normaliseUrl(next.siteUrl) });
+    return result;
+  });
+  // ---------- look: design template and colour scheme of an existing site ----------
+  ipcMain.handle('site:look', (_e, folder) => {
+    const m = siteMeta(folder);
+    const dir = siteDir(folder);
+    const home = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+    const current = (home.match(/<body\b[^>]*\bclass="[^"]*\bt-([a-z]+)\b/) || [])[1] || '';
+    const preset = m.details ? pickPreset(m.details, (m.options || {}).niche) : null;
+    return {
+      canSwitch: isTemplateSite(dir), design: current, palette: (m.options || {}).palette || '',
+      designs: designList(), palettes: paletteList(), own: preset ? { brand: preset.palette.brand, accent: preset.palette.accent, ink: preset.palette.ink } : null,
+      url: siteUrl(folder), pages: walk(dir, /\.html?$/i).filter((p) => p !== '404.html').sort((a, b) => (a.split('/').length - b.split('/').length) || (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b))),
+    };
+  });
+  ipcMain.handle('site:restyle', async (_e, folder, look) => {
+    const m = siteMeta(folder);
+    const dir = siteDir(folder);
+    const options = { ...(m.options || {}) };
+    if (typeof look.design === 'string') options.design = look.design;
+    if (typeof look.palette === 'string') options.palette = pickPalette(look.palette) ? look.palette : '';
+    // A site made before its details were kept: remember its first colours and fonts as its own.
+    let base = m.base || null;
+    if (!m.details && !base) {
+      const sheet = fs.readFileSync(path.join(dir, 'assets/css/style.css'), 'utf8');
+      const v = (name) => (sheet.match(new RegExp('--' + name + ':([^;}]+)')) || [])[1];
+      const font = (name) => ((v(name) || '').match(/'([^']+)'/) || [])[1];
+      if (v('brand')) base = { palette: { ink: v('ink'), brand: v('brand'), brandDark: v('brand-dark'), accent: v('accent'), soft: v('soft') }, fonts: { head: font('head') || 'Sora', body: font('body') || 'Inter' } };
+    }
+    const result = await restyle(dir, { details: m.details || {}, niche: options.niche, design: options.design, palette: options.palette, base });
+    const saved = saveSiteMeta(folder, { options, ...(base && { base }) });
+    const config = saved.config || {};
+    if (saved.details) seo.applyConfig(dir, { ...config, ...logoFiles(saved, config.logo || 'square') }, config);
+    queueThumb(folder, true);
+    if (config.stack === 'astro') queueAstro(folder);
     return result;
   });
   ipcMain.handle('site:exportAstro', async (_e, folder) => {
@@ -360,7 +396,7 @@ function registerIpc() {
         log(`Astro project written: ${path.basename(out.dir)} (${out.pages} pages)`);
       }
       const meta = readJson('sites.json', {});
-      meta[dir.toLowerCase()] = { mode, created: Date.now(), details, options: { niche: opts.niche || '', design: opts.design || 'classic' }, config, research };
+      meta[dir.toLowerCase()] = { mode, created: Date.now(), details, options: { niche: opts.niche || '', design: opts.design || 'classic', palette: pickPalette(opts.palette) ? opts.palette : '' }, config, research };
       writeJson('sites.json', meta);
       queueThumb(folder, true);
       log('Done.');

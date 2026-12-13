@@ -17,6 +17,8 @@ contextBridge.exposeInMainWorld('wm', {
   savePage: call('site:save'),
   addImage: call('site:addImage'),
   siteConfig: call('site:config'),
+  siteLook: call('site:look'),
+  restyle: call('site:restyle'),
   setSiteConfig: call('site:setConfig'),
   exportAstro: call('site:exportAstro'),
   research: call('site:research'),

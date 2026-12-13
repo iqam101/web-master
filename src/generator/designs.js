@@ -136,6 +136,83 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em}
 .icon{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff}
 .cta{background:linear-gradient(120deg,var(--dark),var(--brand-dark) 60%,var(--brand))}`,
   },
+  executive: {
+    label: 'Executive', note: 'Corporate and assured: serif headlines, square edges, fine rules', hero: 'overlay', swatch: ['dark', 'photo'],
+    fonts: { head: 'Libre Baskerville', body: 'Inter' },
+    css: `:root{--radius:4px;--shadow:0 6px 18px rgba(16,24,40,.06)}
+h1,h2,h3{font-weight:700;letter-spacing:0}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.18}
+.btn{border-radius:4px;font-size:.95rem}
+.eyebrow{letter-spacing:.22em;font-size:.74rem;padding-left:2.4rem;position:relative}
+.eyebrow::before{content:"";position:absolute;left:0;top:50%;width:1.8rem;height:2px;background:currentColor}
+.section-head.center .eyebrow{padding-left:0}
+.section-head.center .eyebrow::before{display:none}
+.card{border-top:3px solid var(--brand);border-radius:4px}
+.icon{border-radius:4px}
+.split__img,.cta,.faq details,.form,.map,.post__cover,.badge,.gallery figure{border-radius:4px}
+.cta{background:var(--dark)}
+.logo__mark svg{border-radius:4px}
+.hero__bg::after{background:linear-gradient(180deg,color-mix(in srgb,var(--dark) 80%,transparent),color-mix(in srgb,var(--dark) 88%,transparent))}`,
+  },
+  mono: {
+    label: 'Mono', note: 'Black and white with one colour, big type, hard edges', hero: 'plain', swatch: ['white', 'plain'],
+    fonts: { head: 'Archivo', body: 'IBM Plex Sans' },
+    css: `:root{--radius:0px;--shadow:none;--ink:#0b0b0c;--dark:#0b0b0c;--soft:#f3f3f1;--line:#0b0b0c;--text:#2b2b2e}
+h1,h2,h3{font-weight:800;letter-spacing:-.04em;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1}
+h3{font-size:1.1rem;letter-spacing:-.01em}
+.topbar{background:var(--brand)}
+.header{border-bottom:2px solid var(--ink)}
+.btn{border-radius:0;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem}
+.btn--primary,.nav .btn--primary{box-shadow:none}
+.card{border:2px solid var(--ink);box-shadow:none}
+.card:hover{background:var(--ink);box-shadow:none}
+.card:hover h3,.card:hover h3 a{color:#fff}
+.card:hover p{color:#cfcfd2}
+.icon{border-radius:0;background:var(--ink);color:#fff}
+.card:hover .icon{background:var(--brand)}
+.split__img,.cta,.faq details,.form,.map,.post__cover,.badge,.hero__banner,.gallery figure,.takeaways,.facts{border-radius:0;box-shadow:none}
+.hero__banner img,.gallery img,.split__img img{filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .6s}
+.hero__banner:hover img,.gallery figure:hover img,.split__img:hover img{filter:none}
+.cta{background:var(--ink)}
+.faq details{border-width:2px}
+.logo__mark svg{border-radius:0}`,
+  },
+  sunset: {
+    label: 'Sunset', note: 'Warm colour gradients, soft glass panels, centred hero', hero: 'center', swatch: ['dark', 'center'],
+    fonts: { head: 'Outfit', body: 'Outfit' },
+    css: `:root{--radius:22px}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,6vw,4.4rem)}
+.hero{background:linear-gradient(135deg,var(--brand-dark),var(--brand) 55%,var(--accent))}
+.hero--center .hero__bg::after{background:linear-gradient(135deg,color-mix(in srgb,var(--brand-dark) 88%,transparent),color-mix(in srgb,var(--brand) 70%,transparent) 55%,color-mix(in srgb,var(--accent) 55%,transparent))}
+.hero h1 em{font-style:normal;color:#fff;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.14em;text-decoration-thickness:.1em}
+.hero .btn--primary{background:#fff;color:var(--brand-dark)}
+.badge{backdrop-filter:blur(8px)}
+.section--soft{background:linear-gradient(180deg,var(--soft),var(--bg))}
+.card{border:0;box-shadow:0 14px 40px color-mix(in srgb,var(--brand) 14%,transparent)}
+.card:hover{box-shadow:0 22px 56px color-mix(in srgb,var(--brand) 24%,transparent)}
+.icon{border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff}
+.eyebrow{background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.section--dark .eyebrow{color:var(--accent)}
+.cta{background:linear-gradient(120deg,var(--brand-dark),var(--brand) 55%,var(--accent))}
+.reviews{background:linear-gradient(120deg,var(--brand-dark),var(--brand))}
+.split__img{border-radius:32px}`,
+  },
+};
+
+// Colour schemes that can replace the niche's own colours.
+const PALETTES = {
+  ocean: { label: 'Ocean blue', ink: '#0f2233', brand: '#1273c4', brandDark: '#0c518c', accent: '#f6a821', soft: '#edf5fc' },
+  forest: { label: 'Forest green', ink: '#12261c', brand: '#1f8a4c', brandDark: '#166638', accent: '#f2b632', soft: '#ecf6ef' },
+  crimson: { label: 'Crimson', ink: '#26121a', brand: '#c22a3b', brandDark: '#96202d', accent: '#f5b83d', soft: '#fcefef' },
+  royal: { label: 'Royal purple', ink: '#1b1533', brand: '#6a3fd6', brandDark: '#4f2ca8', accent: '#ffb648', soft: '#f2eefc' },
+  teal: { label: 'Teal', ink: '#0d2528', brand: '#0e8f8a', brandDark: '#0a6b68', accent: '#ff8a4c', soft: '#e8f6f5' },
+  sunrise: { label: 'Sunrise orange', ink: '#2a1708', brand: '#e2690f', brandDark: '#b24f08', accent: '#1f6fd1', soft: '#fdf1e6' },
+  slate: { label: 'Slate', ink: '#15191f', brand: '#3d5a80', brandDark: '#2b4263', accent: '#ee6c4d', soft: '#eef2f6' },
+  charcoal: { label: 'Charcoal and gold', ink: '#141414', brand: '#2b2b2b', brandDark: '#000000', accent: '#c9a45c', soft: '#f4f2ee' },
+  rose: { label: 'Rose', ink: '#2b1420', brand: '#d6457e', brandDark: '#a93161', accent: '#6c5ce7', soft: '#fdeef4' },
+  navy: { label: 'Navy and sky', ink: '#0b1730', brand: '#1d3f8f', brandDark: '#142c66', accent: '#38bdf8', soft: '#ecf1fb' },
 };
 
 // Styles for the hero layouts the designs choose between.
@@ -170,4 +247,7 @@ const HERO_CSS = `
 const pickDesign = (key) => ({ key: DESIGNS[key] ? key : 'classic', ...(DESIGNS[key] || DESIGNS.classic) });
 const designList = () => Object.entries(DESIGNS).map(([key, d]) => ({ key, label: d.label, note: d.note, swatch: d.swatch, fonts: d.fonts || null }));
 
-module.exports = { DESIGNS, HERO_CSS, pickDesign, designList };
+const pickPalette = (key) => (PALETTES[key] ? { ...PALETTES[key] } : null);
+const paletteList = () => Object.entries(PALETTES).map(([key, p]) => ({ key, label: p.label, brand: p.brand, accent: p.accent, ink: p.ink }));
+
+module.exports = { DESIGNS, PALETTES, HERO_CSS, pickDesign, pickPalette, designList, paletteList };

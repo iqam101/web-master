@@ -1,0 +1,222 @@
+[
+ {
+  "slug": "is-your-roof-right-for-solar",
+  "title": "Is your roof right for solar?",
+  "intro": "Most roofs can take solar panels, but some suit them far better than others. A few simple factors decide how well a system will perform on your home. Understanding them before you ask for quotes helps you judge the advice you are given.",
+  "sections": [
+   {
+    "h": "Direction",
+    "p": [
+     "Panels generate most when they face the midday sun. A roof slope that looks towards the equator will usually give the highest output over a year, which is why installers ask about orientation before anything else when they first assess a property.",
+     "East and west facing roofs can still work well. An east slope produces more in the morning and a west slope more in the afternoon and evening, and a system split across both spreads generation through the day. That pattern can suit a household that uses most of its electricity at breakfast and after work."
+    ]
+   },
+   {
+    "h": "Pitch and usable space",
+    "p": [
+     "The angle of the roof affects how directly sunlight strikes the panels. Most ordinary pitched roofs fall within a range that works well, so pitch is rarely the factor that rules a home out. Flat roofs are suitable too, with panels fixed on angled frames.",
+     "Space matters more. Roof windows, chimneys, vents and dormers all reduce the area available, and panels need to be set in from the edges. A simple, uncluttered slope gives the installer the most freedom, so it helps to note the points below before a survey."
+    ],
+    "list": [
+     "The size of each clear, unbroken roof area",
+     "Obstacles such as roof windows, flues and aerials",
+     "Whether a garage or outbuilding roof could be used as well",
+     "Room indoors for the inverter and any battery"
+    ]
+   },
+   {
+    "h": "Shade",
+    "p": [
+     "Shade is the factor most often underestimated. Trees, chimneys, taller neighbouring buildings and even a satellite dish can reduce output, and the effect changes with the seasons because the sun sits lower in winter and shadows grow longer across the roof.",
+     "A proper survey measures shading across the year rather than judging it by eye on one visit. Where some shade cannot be avoided, the system design can limit its effect, for example through panel placement or equipment that lets each panel work independently. Ask how shade has been allowed for in any estimate you are given."
+    ]
+   },
+   {
+    "h": "Condition of the roof",
+    "p": [
+     "Panels are designed to stay in place for a very long time, so the roof beneath them should be sound before they go on. Removing and refitting a system to repair the roof later adds cost and disruption that is easily avoided.",
+     "If your roof is older or has had recent leaks, have it inspected first. It is far simpler to replace worn tiles, underlay or flashing before the installation than after. These are the signs that a roof needs attention before panels are fitted."
+    ],
+    "list": [
+     "Cracked, slipped or missing tiles",
+     "Signs of damp or daylight in the loft",
+     "Sagging in the roofline",
+     "Worn flashing around chimneys and roof windows"
+    ]
+   },
+   {
+    "h": "Structure and roof type",
+    "p": [
+     "A solar array adds weight and catches the wind, and the fixings pass through the roof covering into the timbers. The installer should check that the structure can carry the load and choose fixings designed for your type of tile, slate or sheet.",
+     "Some coverings are more delicate to work on than others, and that can affect the method and the time the job takes. This is normal, but it should be explained in the quote rather than discovered on the day of the installation."
+    ]
+   },
+   {
+    "h": "Permissions and paperwork",
+    "p": [
+     "Rules on planning consent and on connecting a system to the electricity network differ from place to place, and properties with protected status often have extra conditions. A good installer will know the local requirements, tell you what applies to your home and handle the network application for you. Ask for this to be confirmed in writing before work begins."
+    ]
+   },
+   {
+    "h": "When to call a professional",
+    "p": [
+     "You can judge direction, space and obvious shade yourself, but only a site survey gives a reliable answer. A qualified solar installer will measure the roof, assess shading, check the structure and the existing electrics, and give you an estimate of generation based on your own property.",
+     "Do not climb onto the roof to take measurements, and never attempt any part of the electrical work yourself. Solar panels produce voltage whenever light falls on them, so installation and connection must be left to trained professionals with the right equipment."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Roofs facing the midday sun generate most, but east and west slopes can work well.",
+   "Shade should be measured across the year by a proper survey.",
+   "Put the roof in good repair before panels are fitted.",
+   "A site survey is the only reliable way to judge suitability."
+  ]
+ },
+ {
+  "slug": "should-you-add-a-battery",
+  "title": "Should you add a battery to your solar system?",
+  "intro": "Solar panels generate most in the middle of the day, which is often when a home uses least. A battery lets you keep that spare energy and use it later. Whether it is worth adding depends on how and when your household uses electricity.",
+  "sections": [
+   {
+    "h": "How a battery works with solar",
+    "p": [
+     "Without a battery, any power the panels produce that you are not using at that moment flows out to the grid. With one, that spare power charges the battery first. When the sun goes down, the home draws from the battery before it buys from the grid.",
+     "The process is automatic. The system decides from moment to moment where power should go, and most include an app or display that shows what the panels are producing, what the home is using and how full the battery is."
+    ]
+   },
+   {
+    "h": "Who benefits most",
+    "p": [
+     "The households that gain most are those whose usage does not line up with daylight. If the home is empty during the day and busy in the evening, a large share of solar generation would otherwise leave the property unused.",
+     "A home that is occupied all day and already uses most of what the panels produce has less spare energy to store, so the difference is smaller. As a guide, storage tends to suit the kinds of household listed below particularly well."
+    ],
+    "list": [
+     "Homes that are empty during working hours",
+     "Households with high evening use for cooking, heating water or entertainment",
+     "Owners of electric vehicles that charge overnight",
+     "Anyone on an electricity tariff with cheaper rates at certain times"
+    ]
+   },
+   {
+    "h": "Choosing the right size",
+    "p": [
+     "Bigger is not automatically better. A battery that is too large for the solar array will rarely fill, and one that is too small will be full by mid morning and leave energy unused. The right size is based on how much spare power you generate and how much you use after dark.",
+     "Your electricity bills and, if you have one, smart meter data give an installer what they need to make a sound recommendation. Ask to see the reasoning behind the size they suggest, not only the size itself, so you can see it fits your home."
+    ]
+   },
+   {
+    "h": "Add now or later",
+    "p": [
+     "Fitting a battery at the same time as the panels means one installation visit and a system designed as a whole. It is often the neatest approach if you already know you want storage and have a suitable place for it.",
+     "Many systems can take a battery later, though. If you would rather see how the panels perform first, ask for a battery ready design. That usually means choosing an inverter that can accept storage and leaving space for it, which keeps the later upgrade straightforward."
+    ]
+   },
+   {
+    "h": "Where it goes and what it needs",
+    "p": [
+     "A battery needs a suitable location. The manufacturer's instructions set out the conditions it requires, and the installer should follow them and explain the choice to you. In general terms, they will be looking for the things listed below when they visit.",
+     "Once installed, a battery needs little day to day attention, but it should be kept clear of stored items and included in any routine check of the system, along with the panels and the inverter. Tell your installer if anything about it changes."
+    ],
+    "list": [
+     "A solid wall or floor that can take the weight",
+     "A place that stays within the temperature range the manufacturer allows",
+     "Good ventilation and clear space around the unit",
+     "A position away from escape routes and sleeping areas where possible"
+    ]
+   },
+   {
+    "h": "Power cuts and other points to check",
+    "p": [
+     "Many people assume a battery will keep the lights on during a power cut. Not all systems do this. Backup power usually needs specific equipment and has to be designed in from the start, so say so early if it matters to you. Also ask about the warranty terms and how the battery is expected to perform as it ages."
+    ]
+   },
+   {
+    "h": "When to call a professional",
+    "p": [
+     "A battery stores a large amount of energy and connects directly to your home's electrical system, so it must be supplied, installed and commissioned by a qualified installer. It is never a job to attempt yourself, however simple the connections may appear.",
+     "Speak to an installer if you want to know what storage would do for your home in particular. They can review your usage, check that your existing inverter is compatible and give you figures based on your own system. If an existing battery shows a fault, swelling, unusual heat or a warning light, stop using it and call a professional straight away."
+    ]
+   }
+  ],
+  "takeaways": [
+   "A battery stores spare daytime solar power for use in the evening.",
+   "Homes that are empty by day and busy at night gain the most.",
+   "Size the battery to your spare generation and evening use.",
+   "Backup power in a cut is not standard and must be designed in."
+  ]
+ },
+ {
+  "slug": "looking-after-your-solar-panels",
+  "title": "Looking after your solar panels",
+  "intro": "Solar panels have no moving parts and need very little attention, which is part of their appeal. A few simple habits will still help you catch problems early and keep the system producing well. Most of them can be done from the ground or from your phone.",
+  "sections": [
+   {
+    "h": "Know what normal looks like",
+    "p": [
+     "The most useful thing you can do is learn how your system usually behaves. Output rises and falls with the seasons and the weather, so a single low day means nothing. What matters is the pattern over several weeks and months.",
+     "Check the monitoring app or the inverter display regularly, and note the figures now and then. Once you know roughly what a clear summer day and a dull winter day produce, an unexpected drop stands out quickly, and you can describe it clearly when you ask for help."
+    ]
+   },
+   {
+    "h": "Keep an eye on the inverter",
+    "p": [
+     "The inverter converts the power from the panels into the form your home uses, and it is the part most likely to tell you when something is wrong. Most show their status with lights or a screen, and the user guide explains what each signal means.",
+     "Make sure the inverter has clear space around it so air can circulate. Do not store boxes, coats or cleaning products against it. Contact your installer if you notice any of the following signs, and note when each one first appeared."
+    ],
+    "list": [
+     "A warning light or error message that does not clear",
+     "No generation on a bright day",
+     "Unusual buzzing, clicking or heat from the unit",
+     "The system switching off and on repeatedly"
+    ]
+   },
+   {
+    "h": "Do panels need cleaning",
+    "p": [
+     "In many places rain keeps panels clean enough, particularly on a pitched roof. Cleaning makes more difference where panels sit at a shallow angle, near trees, near the coast or beside dusty roads, and where birds gather on or above the roof.",
+     "If you can see a film of dirt, droppings or leaves from the ground, cleaning is worth arranging. Panels should only be cleaned with methods the manufacturer approves, since harsh chemicals, abrasive pads and high pressure jets can damage the surface and affect the warranty. Because panels are on the roof and electrically live in daylight, cleaning is best left to a professional."
+    ]
+   },
+   {
+    "h": "Watch for new shade",
+    "p": [
+     "A system is designed around the shade that existed on the day of the survey. Things change. Trees grow, a neighbour builds an extension, or a new aerial goes up on the chimney, and each can cast a shadow that was not allowed for.",
+     "Look at the panels at different times of day a couple of times a year. If a shadow now falls across them that was not there before, output will be lower than it should be. Trimming a tree is often all that is needed, and it should be done by someone qualified to work safely near the roof."
+    ]
+   },
+   {
+    "h": "Birds, debris and visible damage",
+    "p": [
+     "The sheltered gap beneath panels attracts nesting birds. Nests and droppings can block gutters and soil the panels, and the birds may disturb the cabling. Proofing can be fitted around the edge of the array to keep them out for good.",
+     "From the ground, with binoculars if needed, look over the array after storms and at the change of each season. You are checking that everything still looks as it did when it was installed, and looking for the problems listed below."
+    ],
+    "list": [
+     "Cracked or discoloured glass",
+     "Panels or rails that look loose or out of line",
+     "Cables hanging below the array",
+     "Nesting material or heavy droppings around the edges",
+     "Slipped tiles near the fixings"
+    ]
+   },
+   {
+    "h": "Routine health checks",
+    "p": [
+     "A periodic check by an installer covers what you cannot see: the electrical connections, the fixings, the condition of the cabling and the performance of each part of the system. Follow the service interval recommended for your equipment, and keep the paperwork from each visit with your warranty documents."
+    ]
+   },
+   {
+    "h": "When to call a professional",
+    "p": [
+     "Call a qualified solar installer if output drops without an obvious reason, if the inverter shows a fault that does not clear, or if you see any damage to panels, cables or fixings. Describe what you have noticed and when it started.",
+     "Never go onto the roof, open the inverter or touch the wiring yourself. Panels generate voltage whenever there is light, even when the system is switched off at the mains. If you notice a burning smell or scorch marks, follow the shutdown procedure in your user guide if it is safe to do so and get professional help at once."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Learn your system's normal output so a real drop is easy to spot.",
+   "Check the inverter for warning lights and keep it clear of clutter.",
+   "New shade, birds and dirt are the usual causes of falling output.",
+   "Leave roof access, cleaning and all electrical work to a professional."
+  ]
+ }
+]

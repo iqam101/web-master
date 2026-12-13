@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Web Master — Preview</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body class="editor">
+<header class="bar">
+  <div class="bar__actions">
+    <button class="btn btn--ghost" id="btn-back">&larr; Sites</button>
+    <strong id="site-name"></strong>
+    <select id="page-select" title="Page"></select>
+  </div>
+  <div class="bar__actions devices">
+    <button class="btn btn--ghost is-active" data-width="">Desktop</button>
+    <button class="btn btn--ghost" data-width="820">Tablet</button>
+    <button class="btn btn--ghost" data-width="390">Mobile</button>
+  </div>
+  <div class="bar__actions">
+    <button class="btn btn--ghost" id="btn-browser" title="Open this page in your browser">Open in browser</button>
+    <button class="btn btn--primary" id="btn-edit">Edit this site</button>
+  </div>
+</header>
+<div class="workspace">
+  <aside class="side look">
+    <div class="look__body">
+      <p class="error" id="look-error" hidden></p>
+      <p class="hint" id="look-none" hidden>This site was built by the full AI build, which designs its own pages, so the design templates do not apply to it.</p>
+      <div id="look-panel">
+        <h3>Design</h3>
+        <p class="look__note">Click a design to see this site in it. The words, photos and your edits stay the same.</p>
+        <div class="look__designs" id="designs"></div>
+        <h3>Colours</h3>
+        <div class="look__colours" id="colours"></div>
+      </div>
+    </div>
+  </aside>
+  <div class="stage stage--preview">
+    <div class="frame" id="frame"><iframe id="view" title="Site preview"></iframe></div>
+    <div class="toast" id="toast" hidden></div>
+  </div>
+</div>
+<script src="preview.js"></script>
+</body>
+</html>

@@ -22,7 +22,7 @@ const SHAPE = `{
   "why": [["Short reason", "one sentence"]],
   "steps": [["Step name", "one sentence"]],
   "faqs": [["Question a customer would type or ask aloud", "direct answer in one to three sentences"]],
-  "posts": [{"title": "Helpful article title", "intro": "two sentences", "sections": [["Heading", "paragraph of 50 to 80 words"]]}]
+  "posts": [{"title": "Helpful article title", "intro": "two sentences", "sections": [["Heading", "a full paragraph of 90 to 130 words of practical advice"]], "takeaways": ["four short key points"]}]
 }`;
 
 const str = (v, max) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
@@ -33,7 +33,7 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g
 function clean(raw) {
   const hero = str(raw.hero, 160).replace(/<(?!\/?em>)[^>]*>/gi, '').replace(/&(?!amp;|lt;|gt;)/g, '&amp;');
   const posts = (Array.isArray(raw.posts) ? raw.posts : []).map((p) => ({
-    title: str(p && p.title, 110), intro: str(p && p.intro, 320), sections: pairs(p && p.sections, 6, 110, 900),
+    title: str(p && p.title, 110), intro: str(p && p.intro, 320), sections: pairs(p && p.sections, 8, 110, 1500), takeaways: (Array.isArray(p && p.takeaways) ? p.takeaways : []).map((x) => str(x, 200)).filter(Boolean).slice(0, 5),
   })).filter((p) => p.title && p.intro && p.sections.length >= 2).slice(0, 4).map((p) => ({ ...p, slug: slug(p.title) }));
   return {
     hero: /<em>[^<]+<\/em>/.test(hero) || !/[<>]/.test(hero) ? hero : '',
@@ -73,7 +73,7 @@ async function writeContent({ details, preset, research, options, cfg, signal },
 
 ${facts}
 ${details.notes ? `\nExtra instructions from the user:\n${details.notes}\n` : ''}${own ? `\nText from the business's existing website (a source of facts, not of wording):\n"""${own}"""\n` : ''}${rivals ? `\nWhat competing local websites cover (cover these topics at least as well, in your own words, and never mention the competitors):\n${rivals}\n${research.topics.length ? 'Topics that keep coming up: ' + research.topics.slice(0, 15).join(', ') + '\n' : ''}` : ''}
-Amounts: 6 services, 4 reasons in "why", 3 steps, 6 FAQs${options.blog === false ? ', no posts (use an empty list)' : ', 3 posts with 3 sections each'}.
+Amounts: 6 services, 4 reasons in "why", 3 steps, 6 FAQs${options.blog === false ? ', no posts (use an empty list)' : ', 3 posts with 6 sections each (each post about 650 to 800 words, properly written and useful, never padded)'}.
 
 For reference, this is the standard wording for the trade. Improve on it and make it specific to this business and area:
 Headline: ${preset.hero}
@@ -83,7 +83,7 @@ Return JSON in exactly this shape:
 ${SHAPE}`;
 
   log('Writing the content…');
-  const content = clean(parseJson(await chat(cfg, { system: SYSTEM, user, signal })));
+  const content = clean(parseJson(await chat(cfg, { system: SYSTEM, user, signal, maxTokens: 16000 })));
   if (content.services.length < 3) throw new Error('The AI returned too little content. Try again or pick another model.');
   log(`Content written: ${content.services.length} services, ${content.faqs.length} FAQs, ${content.posts.length} articles`);
   return content;

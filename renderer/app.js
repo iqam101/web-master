@@ -38,7 +38,7 @@ async function loadSites() {
         el('div', { className: 'site__meta', textContent: new Date(s.created).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) }),
         el('div', { className: 'site__actions' }, [
           el('button', { className: 'btn btn--primary', textContent: 'Edit', onclick: open }),
-          el('button', { className: 'btn btn--ghost', textContent: 'Preview', onclick: () => wm.openBrowser(s.folder) }),
+          el('button', { className: 'btn btn--ghost', textContent: 'Preview & designs', title: 'See the site in any design and colour scheme', onclick: () => { location.href = 'preview.html?folder=' + encodeURIComponent(s.folder); } }),
           el('button', { className: 'btn btn--ghost', textContent: 'Folder', onclick: () => wm.openFolder(s.folder) }),
           el('button', { className: 'btn btn--ghost danger', textContent: 'Delete', onclick: async () => { if (await wm.trashSite(s.folder)) loadSites(); } }),
         ]),
@@ -126,6 +126,7 @@ async function generate() {
   $('progress-sub').textContent = mode === 'ai' ? 'Researching and writing. This usually takes several minutes.' : mode === 'content' ? 'Writing the content, then building the pages.' : 'Putting the site together.';
   $('btn-cancel').hidden = false;
   $('btn-open-editor').hidden = true;
+  $('btn-open-preview').hidden = true;
   $('btn-progress-back').hidden = true;
   show('progress');
   try {
@@ -135,6 +136,7 @@ async function generate() {
     $('progress-title').textContent = `${details.name} is ready`;
     $('progress-sub').textContent = `Saved to ${settings.outputDir}\\${res.folder}`;
     $('btn-open-editor').hidden = false;
+    $('btn-open-preview').hidden = false;
   } catch (err) {
     $('spinner').className = 'spinner failed';
     $('progress-title').textContent = 'The site was not generated';
@@ -243,6 +245,7 @@ $('btn-generate').onclick = generate;
 $('btn-cancel').onclick = () => wm.cancelGenerate();
 $('btn-progress-back').onclick = () => { if (lastFolder) { show('home'); loadSites(); } else show('new'); };
 $('btn-open-editor').onclick = () => { location.href = 'editor.html?folder=' + encodeURIComponent(lastFolder); };
+$('btn-open-preview').onclick = () => { location.href = 'preview.html?folder=' + encodeURIComponent(lastFolder); };
 $('set-pick').onclick = async () => { const dir = await wm.pickDir(); if (dir) saveSettings({ outputDir: dir }, 'Sites folder changed'); };
 $('set-open').onclick = () => wm.openFolder('');
 $('set-auto').onchange = () => saveSettings({ autoCheck: $('set-auto').checked });
