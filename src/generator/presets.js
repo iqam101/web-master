@@ -12,6 +12,7 @@ const PRESETS = {
     sub: 'Check-ups, hygiene, cosmetic and restorative dentistry in a calm, friendly practice. New patients are always welcome.',
     cta: 'Book an appointment',
     chips: ['New patients welcome', 'Clear treatment plans', 'Nervous patients cared for'],
+    steps: [['Book a visit', 'Call or message us to arrange a time that suits you.'], ['A careful examination', 'We look, listen and explain what we find in plain language.'], ['A clear plan', 'You know your options and the costs before any treatment.']],
     services: [
       ['Check-ups & hygiene', 'Routine examinations and professional cleaning to keep teeth and gums healthy.', 'shield'],
       ['Teeth whitening', 'Professionally supervised whitening for a brighter, natural-looking smile.', 'sparkle'],
@@ -118,7 +119,7 @@ const PRESETS = {
   },
 
   auto: {
-    match: /auto|car |cars|mechanic|garage|tyre|tire|motor|vehicle|panel|smash|detailing/i,
+    match: /auto|car |cars|mechanic|garage|tyre|tire|motor|vehicle|panel ?beat|smash|brake|exhaust/i,
     label: 'Auto repair',
     palette: { ink: '#16181d', brand: '#d2352b', brandDark: '#a3261e', accent: '#f5c542', soft: '#f4f4f6' },
     fonts: { head: 'Sora', body: 'Inter' },
@@ -217,12 +218,23 @@ const PRESETS = {
   },
 };
 
-function pickPreset(details) {
-  const hay = [details.category, details.name, details.notes].filter(Boolean).join(' ') + ' ';
-  for (const key of ['dental', 'tree', 'pest', 'auto', 'trades']) {
-    if (PRESETS[key].match.test(hay)) return { key, ...PRESETS[key] };
+Object.assign(PRESETS, require('./niches').NICHES);
+
+// Order matters: specific niches are tested before broader ones.
+const ORDER = ['dental', 'vet', 'tree', 'pest', 'phone', 'medical', 'carwash', 'garagedoor', 'solar', 'auto', 'pressure', 'gutter', 'roofing',
+  'water', 'plumbing', 'hvac', 'electric', 'fencing', 'masonry', 'painting', 'gardening', 'cafe', 'restaurant', 'trades'];
+
+// niche: a preset key chosen by the user; otherwise detect from the category, then the name, then the notes.
+function pickPreset(details, niche) {
+  if (niche && PRESETS[niche]) return { key: niche, ...PRESETS[niche] };
+  for (const text of [details.category, details.name, details.notes]) {
+    if (!text) continue;
+    for (const key of ORDER) if (PRESETS[key].match.test(text + ' ')) return { key, ...PRESETS[key] };
   }
   return { key: 'generic', ...PRESETS.generic };
 }
 
-module.exports = { PRESETS, pickPreset };
+// For the niche picker in the app.
+const nicheList = () => [...ORDER, 'generic'].map((key) => ({ key, label: PRESETS[key].label })).sort((a, b) => a.label.localeCompare(b.label));
+
+module.exports = { PRESETS, pickPreset, nicheList };

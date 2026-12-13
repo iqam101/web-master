@@ -78,6 +78,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--brand);outline-o
 .field{display:grid;gap:.35rem}
 .field label{font-size:.82rem;font-weight:600;color:var(--muted)}
 .field small{color:var(--muted)}
+.niche{margin-top:1rem}
 .check{display:flex;gap:.5rem;align-items:center;font-weight:600;font-size:.9rem}
 .check input{accent-color:var(--brand)}
 .update{display:flex;gap:1rem;align-items:center;justify-content:space-between;background:var(--bg);border-radius:12px;padding:1rem 1.1rem}

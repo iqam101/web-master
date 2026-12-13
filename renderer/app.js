@@ -78,7 +78,7 @@ async function generate() {
     return;
   }
   const mode = document.querySelector('input[name=mode]:checked').value;
-  const options = { blog: $('opt-blog').checked, whatsapp: $('opt-wa').checked };
+  const options = { blog: $('opt-blog').checked, whatsapp: $('opt-wa').checked, niche: $('niche').value };
   $('log').replaceChildren();
   $('spinner').className = 'spinner';
   $('progress-title').textContent = `Building ${details.name}…`;
@@ -210,6 +210,8 @@ wm.onSitesChanged(() => { if (!$('view-home').hidden) loadSites(); });
   settings = await wm.getSettings();
   renderFields();
   refreshModes();
+  $('niche').replaceChildren(el('option', { value: '', textContent: 'Detect from the category (recommended)' }),
+    ...settings.niches.map((n) => el('option', { value: n.key, textContent: n.label })));
   const view = new URLSearchParams(location.search).get('view') || 'home';
   if (view === 'settings') openSettings(); else show(view);
   loadSites();

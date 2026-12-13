@@ -18,6 +18,13 @@ const ICONS = {
   star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z"/>',
   wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.6-.6-2.1z"/>',
   leaf: '<path d="M11 20A7 7 0 0 1 4 13c0-6 6-10 16-10 0 10-4 17-9 17z"/><path d="M4 21c2-5 5-8 10-11"/>',
+  drop: '<path d="M12 2.7s6 6.3 6 11.3a6 6 0 0 1-12 0c0-5 6-11.3 6-11.3z"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  flame: '<path d="M12 22a7 7 0 0 0 7-7c0-3-2-5-3-7-1 2-2 3-3 3 0-3-1-6-4-9 0 4-4 7-4 13a7 7 0 0 0 7 7z"/>',
+  heart: '<path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 22l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+  cup: '<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h2a2 2 0 0 1 0 5h-2M7 2v3M11 2v3"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
 };
@@ -235,7 +242,11 @@ const JS = `/* Site scripts — no dependencies */
 
 function build(details, opts = {}, img = {}) {
   const d = details;
-  const preset = pickPreset(d);
+  const preset = pickPreset(d, opts.niche);
+  const isMenu = preset.servicesWord === 'menu';
+  const svcNav = isMenu ? 'Menu' : 'Services';
+  const svcTitle = isMenu ? 'Our menu' : 'Our services';
+  const steps = preset.steps || [['Get in touch', 'Tell us what you need by phone or message.'], ['Clear advice and price', 'We explain your options and what they cost.'], ['Work done properly', 'Carried out carefully, with everything left tidy.']];
   const name = d.name || 'Your Business';
   const city = (d.location || '').split(',')[0].trim();
   const digits = (d.phone || '').replace(/[^\d]/g, '');
@@ -248,7 +259,7 @@ function build(details, opts = {}, img = {}) {
   const desc = `${name}${city ? ' in ' + city : ''} — ${preset.sub}`.slice(0, 158);
   const socials = [['Facebook', d.facebook], ['Instagram', d.instagram], ['LinkedIn', d.linkedin], ['X', d.x], ['YouTube', d.youtube], ['TikTok', d.tiktok]].filter((s) => s[1]);
 
-  const navItems = [['index.html', 'Home'], ['services.html', 'Services'], ['about.html', 'About']];
+  const navItems = [['index.html', 'Home'], ['services.html', svcNav], ['about.html', 'About']];
   if (hasBlog) navItems.push(['blog.html', 'Blog']);
   navItems.push(['contact.html', 'Contact']);
 
@@ -408,7 +419,7 @@ ${wa ? `<a class="wa-float" href="${esc(wa)}" target="_blank" rel="noopener" ari
       <p>${esc(preset.sub)}</p>
       <div class="btn-row">
         ${callBtn('btn--primary')}
-        ${wa ? `<a class="btn btn--wa" href="${esc(wa)}" target="_blank" rel="noopener">${WA_ICON} WhatsApp us</a>` : `<a class="btn btn--ghost" href="services.html">Our services</a>`}
+        ${wa ? `<a class="btn btn--wa" href="${esc(wa)}" target="_blank" rel="noopener">${WA_ICON} WhatsApp us</a>` : `<a class="btn btn--ghost" href="services.html">${svcTitle}</a>`}
       </div>
       <ul class="hero__chips">${preset.chips.map((c) => `<li>${icon('check')} ${esc(c)}</li>`).join('')}</ul>
     </div>
@@ -426,13 +437,13 @@ ${wa ? `<a class="wa-float" href="${esc(wa)}" target="_blank" rel="noopener" ari
 <section class="section" id="services">
   <div class="wrap">
     <div class="section-head center reveal">
-      <span class="eyebrow">What we do</span>
-      <h2>Our services</h2>
-      <p class="lead">${esc(name)} offers a full range of services${city ? ' in ' + esc(city) + ' and the surrounding area' : ''}.</p>
+      <span class="eyebrow">${isMenu ? 'What we serve' : 'What we do'}</span>
+      <h2>${svcTitle}</h2>
+      <p class="lead">${isMenu ? `A taste of what you will find at ${esc(name)}${city ? ' in ' + esc(city) : ''}.` : `${esc(name)} offers a full range of services${city ? ' in ' + esc(city) + ' and the surrounding area' : ''}.`}</p>
     </div>
     <div class="grid grid--3">${serviceCards(preset.services)}
     </div>
-    <p style="text-align:center;margin-top:2.5rem"><a class="btn btn--outline" href="services.html">View all services ${icon('arrow')}</a></p>
+    <p style="text-align:center;margin-top:2.5rem"><a class="btn btn--outline" href="services.html">${isMenu ? 'See the menu' : 'View all services'} ${icon('arrow')}</a></p>
   </div>
 </section>
 
@@ -455,7 +466,7 @@ ${ratingBlock}
 ${faqBlock}
 ${cta}`);
 
-  files['services.html'] = page('services.html', `Services | ${name}`, `${pageHero('Our services', preset.sub)}
+  files['services.html'] = page('services.html', `${svcNav} | ${name}`, `${pageHero(svcTitle, preset.sub)}
 <section class="section">
   <div class="wrap">
     <div class="grid grid--3">${serviceCards(preset.services)}
@@ -468,18 +479,16 @@ ${img.feature ? `
     <div class="split">
       <div class="reveal">
         <span class="eyebrow">How it works</span>
-        <h2>Simple from first call to finished job</h2>
+        <h2>${preset.steps ? 'Simple from start to finish' : 'Simple from first call to finished job'}</h2>
         <ul class="ticks">
-          <li>${icon('check')}<span><strong>Get in touch.</strong> Tell us what you need by phone or message.</span></li>
-          <li>${icon('check')}<span><strong>Clear advice and price.</strong> We explain your options and what they cost.</span></li>
-          <li>${icon('check')}<span><strong>Work done properly.</strong> Carried out carefully, with everything left tidy.</span></li>
+          ${steps.map(([t, s]) => `<li>${icon('check')}<span><strong>${esc(t)}.</strong> ${esc(s)}</span></li>`).join('\n          ')}
         </ul>
       </div>
       <div class="split__img reveal">${imgTag('feature', preset.label, 'loading="lazy"')}</div>
     </div>
   </div>
 </section>` : ''}
-${cta}`, { pageDesc: `Services from ${name}${city ? ' in ' + city : ''}: ${preset.services.map((s) => s[0]).slice(0, 4).join(', ')}.`.slice(0, 158) });
+${cta}`, { pageDesc: `${isMenu ? 'On the menu at' : 'Services from'} ${name}${city ? ' in ' + city : ''}: ${preset.services.map((s) => s[0]).slice(0, 4).join(', ')}.`.slice(0, 158) });
 
   files['about.html'] = page('about.html', `About | ${name}`, `${pageHero('About us', `Get to know ${name}.`)}
 <section class="section">
@@ -568,11 +577,29 @@ ${cta}`, { depth: 1, pageDesc: p.intro.slice(0, 158) });
   return { files, preset };
 }
 
-// Fetch free-licensed photos for the preset; missing ones fall back to gradients.
+// Photos bundled with the app for each niche: library/<key>/<slot>.jpg plus library/credits.json.
+const LIBRARY = path.join(__dirname, 'library');
+function libraryCredits() {
+  try { return JSON.parse(fs.readFileSync(path.join(LIBRARY, 'credits.json'), 'utf8')); } catch { return {}; }
+}
+
+// Use the bundled photos where the niche has them, and search online only for what is missing.
 async function fetchImages(preset, dir, log) {
   const img = {};
   const credits = [];
+  const bundled = libraryCredits()[preset.key] || {};
   await Promise.all(Object.entries(preset.images).map(async ([slot, query]) => {
+    if (bundled[slot]) {
+      try {
+        const rel = `assets/img/photos/${slot}.jpg`;
+        const data = await fs.promises.readFile(path.join(LIBRARY, preset.key, `${slot}.jpg`));
+        await fs.promises.mkdir(path.join(dir, 'assets/img/photos'), { recursive: true });
+        await fs.promises.writeFile(path.join(dir, rel), data);
+        img[slot] = rel;
+        credits.push(creditLine(rel, bundled[slot]));
+        return;
+      } catch (_) { /* fall back to an online search */ }
+    }
     try {
       // Commons search needs every word to match, so retry with a shorter query.
       let results = await searchImages(query, { limit: 3 });
@@ -601,10 +628,11 @@ async function fetchImages(preset, dir, log) {
 }
 
 async function generateTemplateSite(details, dir, opts = {}, log = () => {}) {
-  const preset = pickPreset(details);
+  const preset = pickPreset(details, opts.niche);
   log(`Using the "${preset.label}" template`);
   await fs.promises.mkdir(path.join(dir, 'assets/img'), { recursive: true });
   const img = opts.photos === false ? {} : await fetchImages(preset, dir, log);
+  if (Object.keys(img).length) log(`Photos added: ${Object.keys(img).length}`);
   const { files } = build(details, opts, img);
   for (const [rel, content] of Object.entries(files)) {
     const target = path.join(dir, rel);

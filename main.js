@@ -6,6 +6,7 @@ const http = require('http');
 const crypto = require('crypto');
 const { safeJoin } = require('./src/images');
 const { generateTemplateSite } = require('./src/generator/template');
+const { nicheList } = require('./src/generator/presets');
 const { generateAiSite, friendlyError } = require('./src/generator/ai');
 
 // Test hooks (used for automated screenshots only).
@@ -135,7 +136,7 @@ function registerIpc() {
     const s = settings();
     return {
       outputDir: s.outputDir, model: s.model, models: MODELS, hasKey: !!apiKey(), serverBase: `http://127.0.0.1:${port}`,
-      hasUpdateToken: !!updateToken(), autoCheck: s.autoCheck, version: app.getVersion(), packaged: app.isPackaged, repo: `${REPO.owner}/${REPO.repo}`,
+      niches: nicheList(), hasUpdateToken: !!updateToken(), autoCheck: s.autoCheck, version: app.getVersion(), packaged: app.isPackaged, repo: `${REPO.owner}/${REPO.repo}`,
     };
   });
   ipcMain.handle('settings:set', (_e, patch) => {

@@ -1,0 +1,462 @@
+{
+ "plumbing": {
+  "hero": {
+   "title": "Plumber at work (retouched).jpg",
+   "author": "photo taken by flickr user rick",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Plumber_at_work_(retouched).jpg"
+  },
+  "about": {
+   "title": "TSL Ribbons.jpg",
+   "author": "Baron Maddock",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:TSL_Ribbons.jpg"
+  },
+  "feature": {
+   "title": "Teknisk rom (School build. Lilleh. Norway 2024-09. Mechan. room Air ventil. Hot water Heat recov. unit) varmtvann isolerte rør målere termometere sirkulasjonspumpe strupeventil radiatorer gulvvarme elkabler etc IMG 0350.jpg",
+   "author": "Wolfmann",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Teknisk_rom_(School_build._Lilleh._Norway_2024-09._Mechan._room_Air_ventil._Hot_water_Heat_recov._unit)_varmtvann_isolerte_r%C3%B8r_m%C3%A5lere_termometere_sirkulasjonspumpe_strupeventil_radiatorer_gulvvarme_elkabler_etc_IMG_0350.jpg"
+  }
+ },
+ "cafe": {
+  "hero": {
+   "title": "Distracted Barista (100034379).jpeg",
+   "author": "Luis Ezcurdia",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Distracted_Barista_(100034379).jpeg"
+  },
+  "about": {
+   "title": "Coffee shop in Iran, Mashhad City 02.jpg",
+   "author": "Mostafameraji",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_shop_in_Iran,_Mashhad_City_02.jpg"
+  },
+  "feature": {
+   "title": "Latte and dark coffee.jpg",
+   "author": "Bex Walton",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Latte_and_dark_coffee.jpg"
+  }
+ },
+ "water": {
+  "hero": {
+   "title": "Female doctor in uniform holding a glass of water closeup.jpg",
+   "author": "Shixart1985",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Female_doctor_in_uniform_holding_a_glass_of_water_closeup.jpg"
+  },
+  "about": {
+   "title": "Water preparing bottles.jpg",
+   "author": "Muselsom",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Water_preparing_bottles.jpg"
+  },
+  "feature": {
+   "title": "Water droplets on blue glass surface.jpg",
+   "author": "Photos-public-domain.com",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Water_droplets_on_blue_glass_surface.jpg"
+  }
+ },
+ "dental": {
+  "hero": {
+   "title": "Dentiste Hôpital Cameroun 03.jpg",
+   "author": "Happi raphael",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dentiste_H%C3%B4pital_Cameroun_03.jpg"
+  },
+  "about": {
+   "title": "A dental chart and teeth x-rays on a computer screen in a modern dental clinic 02.jpg",
+   "author": "Harrison Keely",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_dental_chart_and_teeth_x-rays_on_a_computer_screen_in_a_modern_dental_clinic_02.jpg"
+  },
+  "feature": {
+   "title": "Dentiste Hôpital Cameroun 07.jpg",
+   "author": "Happi raphael",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dentiste_H%C3%B4pital_Cameroun_07.jpg"
+  }
+ },
+ "pest": {
+  "hero": {
+   "title": "A day in the life- Pest Management Journeyman.jpeg",
+   "author": "Airman 1st Class Savannah Waters",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:A_day_in_the_life-_Pest_Management_Journeyman.jpeg"
+  },
+  "about": {
+   "title": "Pieces of Buckley- Pest Management (4347030).jpeg",
+   "author": "U.S. Air Force graphic by Airman 1st Class Holden Faul",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Pieces_of_Buckley-_Pest_Management_(4347030).jpeg"
+  },
+  "feature": {
+   "title": "Pieces of Buckley- Pest Management (4347037).jpeg",
+   "author": "U.S. Air Force photo by Airman 1st Class Holden Faul",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Pieces_of_Buckley-_Pest_Management_(4347037).jpeg"
+  }
+ },
+ "auto": {
+  "hero": {
+   "title": "Car repair shop.jpg",
+   "author": "Martin Vorel",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Car_repair_shop.jpg"
+  },
+  "about": {
+   "title": "Auto mechanic checking old car battery voltage.jpg",
+   "author": "Shixart1985",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Auto_mechanic_checking_old_car_battery_voltage.jpg"
+  },
+  "feature": {
+   "title": "Car engine part shows details of throttle body and surrounding components during a repair in a garage.jpg",
+   "author": "Shixart1985",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Car_engine_part_shows_details_of_throttle_body_and_surrounding_components_during_a_repair_in_a_garage.jpg"
+  }
+ },
+ "carwash": {
+  "hero": {
+   "title": "2015 Kłodzko, ul. Dusznicka, myjnia samochodowa 02.jpg",
+   "author": "Jacek Halicki",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2015_K%C5%82odzko,_ul._Dusznicka,_myjnia_samochodowa_02.jpg"
+  },
+  "about": {
+   "title": "Mobile Wash partner washing a car.jpg",
+   "author": "Juanacosta84",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mobile_Wash_partner_washing_a_car.jpg"
+  },
+  "feature": {
+   "title": "Münster, Beresa, Mercedes-Benz C-Klasse Cabrio -- 2018 -- 1757.jpg",
+   "author": "Dietmar Rabich",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Beresa,_Mercedes-Benz_C-Klasse_Cabrio_--_2018_--_1757.jpg"
+  }
+ },
+ "tree": {
+  "hero": {
+   "title": "Tree Climbing Arborist.jpg",
+   "author": "TreeMinion15",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tree_Climbing_Arborist.jpg"
+  },
+  "about": {
+   "title": "Ben Salter, tree surgeon (11083310774).jpg",
+   "author": "Bryan Ledgard",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ben_Salter,_tree_surgeon_(11083310774).jpg"
+  },
+  "feature": {
+   "title": "Trimming the hawthorn hedge - Orapihlaja-aidan tasoitus C IMG 9337.JPG",
+   "author": "Anneli Salo",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Trimming_the_hawthorn_hedge_-_Orapihlaja-aidan_tasoitus_C_IMG_9337.JPG"
+  }
+ },
+ "electric": {
+  "hero": {
+   "title": "Electrician at work (2).jpg",
+   "author": "Sid Mbog",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Electrician_at_work_(2).jpg"
+  },
+  "about": {
+   "title": "Electricians fixing electricity meter 5.jpg",
+   "author": "Jeromi Mikhael",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Electricians_fixing_electricity_meter_5.jpg"
+  },
+  "feature": {
+   "title": "Lâmpadas.jpg",
+   "author": "Marcello Casal Jr/Agência Brasil",
+   "license": "CC BY 3.0 br",
+   "source": "https://commons.wikimedia.org/wiki/File:L%C3%A2mpadas.jpg"
+  }
+ },
+ "medical": {
+  "hero": {
+   "title": "Saeed-Ghezelbaash-physician-portrait.jpg",
+   "author": "Saeed Ghezelbash",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Saeed-Ghezelbaash-physician-portrait.jpg"
+  },
+  "about": {
+   "title": "Stethoscope-ja-2019.jpg",
+   "author": "melvil",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Stethoscope-ja-2019.jpg"
+  },
+  "feature": {
+   "title": "Apple for Health - Apple with Stethoscope (16348686815).jpg",
+   "author": "Wellness GM (www.wellnesscorporatesolutions.com)",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_for_Health_-_Apple_with_Stethoscope_(16348686815).jpg"
+  }
+ },
+ "solar": {
+  "hero": {
+   "title": "Tesla Solar Roof-4.jpg",
+   "author": "Wikideas1",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tesla_Solar_Roof-4.jpg"
+  },
+  "about": {
+   "title": "As solar firmengebaude.jpg",
+   "author": "ChristofferRiemer",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:As_solar_firmengebaude.jpg"
+  },
+  "feature": {
+   "title": "Ground mounted solar panels.gk.jpg",
+   "author": "Grendelkhan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ground_mounted_solar_panels.gk.jpg"
+  }
+ },
+ "roofing": {
+  "hero": {
+   "title": "Roof tiles packed in crate 1.jpg",
+   "author": "W.carter",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Roof_tiles_packed_in_crate_1.jpg"
+  },
+  "about": {
+   "title": "Derelict residential building in Rerik-West, SW view, 2026-09-07.jpg",
+   "author": "Radomianin",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Derelict_residential_building_in_Rerik-West,_SW_view,_2026-09-07.jpg"
+  },
+  "feature": {
+   "title": "Wet Roof Tiles.jpg",
+   "author": "Noah Wulf",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Wet_Roof_Tiles.jpg"
+  }
+ },
+ "garagedoor": {
+  "hero": {
+   "title": "House with a brick ground floor and a garage, Quebec City.jpg",
+   "author": "Wilfredo Rodríguez (Wilfredor)",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:House_with_a_brick_ground_floor_and_a_garage,_Quebec_City.jpg"
+  },
+  "about": {
+   "title": "Blue garage door.jpg",
+   "author": "TerriersFan at en.wikipedia",
+   "license": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Blue_garage_door.jpg"
+  },
+  "feature": {
+   "title": "Christie House Museum-garage-front.jpg",
+   "author": "Myotus",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Christie_House_Museum-garage-front.jpg"
+  }
+ },
+ "gardening": {
+  "hero": {
+   "title": "Gibberd Garden lawn and garden beds Harlow Essex England 01.jpg",
+   "author": "Acabashi",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gibberd_Garden_lawn_and_garden_beds_Harlow_Essex_England_01.jpg"
+  },
+  "about": {
+   "title": "Lawn mower on the grass closeup.jpg",
+   "author": "Shixart1985",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lawn_mower_on_the_grass_closeup.jpg"
+  },
+  "feature": {
+   "title": "A garden path and lawn Gibberd Garden Essex England.JPG",
+   "author": "Acabashi",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_garden_path_and_lawn_Gibberd_Garden_Essex_England.JPG"
+  }
+ },
+ "fencing": {
+  "hero": {
+   "title": "Long Wooden Fence - Seven Islands State Birding Park, Kodak, Tennessee - May 24, 2015.jpg",
+   "author": "David Ratledge",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Long_Wooden_Fence_-_Seven_Islands_State_Birding_Park,_Kodak,_Tennessee_-_May_24,_2015.jpg"
+  },
+  "about": {
+   "title": "Dülmen, Börnste, Weide -- 2015 -- 9921.jpg",
+   "author": "Dietmar Rabich",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_B%C3%B6rnste,_Weide_--_2015_--_9921.jpg"
+  },
+  "feature": {
+   "title": "Wavy fence and a wall BW version.jpg",
+   "author": "W.carter",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Wavy_fence_and_a_wall_BW_version.jpg"
+  }
+ },
+ "masonry": {
+  "hero": {
+   "title": "Kazi Kazi means ( work work).jpg",
+   "author": "Ash Gallery",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kazi_Kazi_means_(_work_work).jpg"
+  },
+  "about": {
+   "title": "Stone wall, Kemeys Commander, Monmouthshire (geograph 6914582).jpg",
+   "author": "Jaggery",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Stone_wall,_Kemeys_Commander,_Monmouthshire_(geograph_6914582).jpg"
+  },
+  "feature": {
+   "title": "Brick wall close-up view.jpg",
+   "author": "Pawel Wozniak",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Brick_wall_close-up_view.jpg"
+  }
+ },
+ "pressure": {
+  "hero": {
+   "title": "High-Pressure-Cleaning-with-Personal-Protective-Equipment-02.jpg",
+   "author": "CEphoto, Uwe Aranas",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:High-Pressure-Cleaning-with-Personal-Protective-Equipment-02.jpg"
+  },
+  "about": {
+   "title": "Pressure Washer.JPG",
+   "author": "Mark Schellhase",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pressure_Washer.JPG"
+  },
+  "feature": {
+   "title": "High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg",
+   "author": "CEphoto, Uwe Aranas",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg"
+  }
+ },
+ "vet": {
+  "hero": {
+   "title": "Dog portrait with a veterinarian in blue uniform holding a stethoscope - 51647083727.jpg",
+   "author": "Nenad Stojkovic",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dog_portrait_with_a_veterinarian_in_blue_uniform_holding_a_stethoscope_-_51647083727.jpg"
+  },
+  "about": {
+   "title": "Female Veterinarian, Business Owner.jpg",
+   "author": "DorahMalemba",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Female_Veterinarian,_Business_Owner.jpg"
+  },
+  "feature": {
+   "title": "Fullsizeoutput 19ee.jpg",
+   "author": "Abwolter",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fullsizeoutput_19ee.jpg"
+  }
+ },
+ "phone": {
+  "hero": {
+   "title": "Repair Lab (48115787881).jpg",
+   "author": "Redaktion NdW",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Repair_Lab_(48115787881).jpg"
+  },
+  "about": {
+   "title": "SHIFT6mq Repair.jpg",
+   "author": "Triskal",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:SHIFT6mq_Repair.jpg"
+  },
+  "feature": {
+   "title": "OnePlus AC2003 with a broken screen, 12.jpg",
+   "author": "Kent Madsen",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:OnePlus_AC2003_with_a_broken_screen,_12.jpg"
+  }
+ },
+ "restaurant": {
+  "hero": {
+   "title": "Restaurant in Place D'Youville, Quebec City.jpg",
+   "author": "Wilfredo Rodríguez (Wilfredor)",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Restaurant_in_Place_D%27Youville,_Quebec_City.jpg"
+  },
+  "about": {
+   "title": "Cooking with Allagash.jpg",
+   "author": "Allagash Brewing from Portland, USA",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cooking_with_Allagash.jpg"
+  },
+  "feature": {
+   "title": "Vegetarian Pizza.jpg",
+   "author": "Petar Milošević",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_Pizza.jpg"
+  }
+ },
+ "gutter": {
+  "hero": {
+   "title": "Commercial Box Gutter.jpeg",
+   "author": "Ethoseo",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Commercial_Box_Gutter.jpeg"
+  },
+  "about": {
+   "title": "Roof gutter under cloudy sky with water downspout on a building.jpg",
+   "author": "Shixart1985",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Roof_gutter_under_cloudy_sky_with_water_downspout_on_a_building.jpg"
+  },
+  "feature": {
+   "title": "-2020-05-23 Roof tiles and plastic guttering, Trimingham, Norfolk.JPG",
+   "author": "Kolforn (Kolforn) I'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wik",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:-2020-05-23_Roof_tiles_and_plastic_guttering,_Trimingham,_Norfolk.JPG"
+  }
+ },
+ "painting": {
+  "hero": {
+   "title": "Paint roller 4.jpg",
+   "author": "Michael Cory",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Paint_roller_4.jpg"
+  },
+  "about": {
+   "title": "Silver ring splashed with white paint and a paint brush by ASQ.jpg",
+   "author": "W.carter",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Silver_ring_splashed_with_white_paint_and_a_paint_brush_by_ASQ.jpg"
+  },
+  "feature": {
+   "title": "Blue paint roller (6819216874).jpg",
+   "author": "marc falardeau from toronto",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Blue_paint_roller_(6819216874).jpg"
+  }
+ },
+ "hvac": {
+  "hero": {
+   "title": "AirConditioner3.jpg",
+   "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:AirConditioner3.jpg"
+  },
+  "about": {
+   "title": "Air conditioner 3.jpg",
+   "author": "Solijon Solayev",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Air_conditioner_3.jpg"
+  },
+  "feature": {
+   "title": "Nefit thermostat, Hillegersberg, Rotterdam (2021) 01.jpg",
+   "author": "Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Origina",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nefit_thermostat,_Hillegersberg,_Rotterdam_(2021)_01.jpg"
+  }
+ }
+}
