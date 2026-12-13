@@ -22,6 +22,7 @@
   <div class="bar__actions">
     <button class="btn btn--ghost" id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
     <button class="btn btn--ghost" id="btn-redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+    <button class="btn btn--ghost" id="btn-site" title="Web address, tracking code, logo, competitors, code stack">Site settings</button>
     <button class="btn btn--ghost" id="btn-folder">Folder</button>
     <button class="btn btn--ghost" id="btn-preview" title="Open this page in your browser">Preview</button>
     <button class="btn btn--primary" id="btn-save">Save</button>
@@ -40,6 +41,45 @@
     <div class="side__body" id="traits" hidden></div>
   </aside>
 </div>
+<dialog class="sheet" id="site-dialog">
+  <div class="sheet__head"><h2>Site settings</h2><button class="btn btn--ghost" id="site-close">Close</button></div>
+  <div class="sheet__body">
+    <p class="error" id="site-error" hidden></p>
+    <section>
+      <h3>Web address and search files</h3>
+      <div class="field"><label for="cfg-url">Web address the site will use</label><input type="text" id="cfg-url" placeholder="www.business.com" spellcheck="false">
+      <small id="cfg-url-note"></small></div>
+    </section>
+    <section>
+      <h3>Google tags and third-party code</h3>
+      <div class="two" style="margin:0">
+        <div class="field"><label for="cfg-gtm">Google Tag Manager ID</label><input type="text" id="cfg-gtm" placeholder="GTM-XXXXXXX" spellcheck="false"></div>
+        <div class="field"><label for="cfg-ga4">Google Analytics 4 ID</label><input type="text" id="cfg-ga4" placeholder="G-XXXXXXXXXX" spellcheck="false"></div>
+      </div>
+      <div class="field"><label for="cfg-gsc">Google Search Console verification code</label><input type="text" id="cfg-gsc" placeholder="The content value of the google-site-verification tag" spellcheck="false"></div>
+      <div class="field"><label for="cfg-head">Code for the &lt;head&gt; of every page</label><textarea id="cfg-head" spellcheck="false" placeholder="Paste pixels, chat widgets, fonts or any other snippet a provider gives you"></textarea></div>
+      <div class="field"><label for="cfg-body">Code for the end of every page (before &lt;/body&gt;)</label><textarea id="cfg-body" spellcheck="false"></textarea>
+      <small>Added to every page when you save. It does not run inside this editor.</small></div>
+    </section>
+    <section id="cfg-logo-section">
+      <h3>Logo</h3>
+      <div class="tiles tiles--logo" id="cfg-logos"></div>
+      <small class="muted">Also saved as assets/img/logo.svg (with the name) and favicon.svg.</small>
+    </section>
+    <section>
+      <h3>Code stack</h3>
+      <div class="row"><select id="cfg-stack"></select><button class="btn btn--ghost" id="cfg-export">Export Astro project now</button></div>
+      <small class="muted" id="cfg-stack-note"></small>
+    </section>
+    <section>
+      <h3>Competitor research</h3>
+      <div class="field"><label for="cfg-rivals">Competitor websites (optional, one per line)</label><textarea id="cfg-rivals" spellcheck="false" placeholder="Leave empty to search by category and city"></textarea></div>
+      <div class="row"><button class="btn btn--ghost" id="cfg-research">Run research</button><button class="btn btn--ghost" id="cfg-report" hidden>Open printable report</button><span class="muted" id="cfg-research-state"></span></div>
+      <div id="cfg-research-out"></div>
+    </section>
+  </div>
+  <div class="sheet__foot"><button class="btn btn--primary" id="site-save">Save site settings</button></div>
+</dialog>
 <script src="../node_modules/grapesjs/dist/grapes.min.js"></script>
 <script src="editor.js"></script>
 </body>

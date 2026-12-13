@@ -11,6 +11,7 @@ let original = '';
 let base = '';
 let dirty = false;
 let serverBase = '';
+let stacks = {};
 
 const REL = '(?!https?:|data:|blob:|mailto:|tel:|\\/\\/|#|javascript:)';
 const BLOCK_ICON = {
@@ -185,12 +186,87 @@ document.querySelectorAll('.tabs button').forEach((btn) => {
     side.querySelectorAll('.side__body').forEach((body) => { body.hidden = body.id !== btn.dataset.tab; });
   };
 });
+// ---------- site settings ----------
+const clean = (err) => String(err.message || err).replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
+const node = (tag, props = {}, children = []) => { const n = Object.assign(document.createElement(tag), props); children.forEach((c) => n.append(c)); return n; };
+let site = null;
+let pickedLogo = '';
+function showResearch(r) {
+  const out = $('cfg-research-out');
+  out.replaceChildren();
+  $('cfg-report').hidden = !(r && r.competitors.length);
+  if (!r) return;
+  if (!r.competitors.length) { $('cfg-research-state').textContent = 'No competitor websites could be read. Add their addresses and run it again.'; return; }
+  $('cfg-research-state').textContent = `${r.competitors.length} competitors compared on ${r.date.slice(0, 10)}`;
+  const table = node('table', { className: 'compare' });
+  table.append(node('tr', {}, [node('th', { textContent: 'Check' }), node('th', { textContent: 'This site' }), ...r.competitors.map((c) => node('th', { textContent: c.host }))]));
+  r.checks.forEach(([key, label]) => table.append(node('tr', {}, [node('td', { textContent: label }), node('td', { className: 'y', textContent: 'Yes' }),
+    ...r.competitors.map((c) => node('td', { className: c.checks[key] ? 'y' : 'n', textContent: c.checks[key] ? 'Yes' : 'No' }))])));
+  out.append(table, node('ul', { className: 'insights' }, r.insights.map((t) => node('li', { textContent: t }))));
+  if (r.topics.length) out.append(node('p', { className: 'muted', textContent: 'Topics competitors cover: ' + r.topics.join(', ') }));
+}
+function showLogos() {
+  $('cfg-logo-section').hidden = !site.logos.length;
+  $('cfg-logos').replaceChildren(...site.logos.map((l) => {
+    const tile = node('button', { type: 'button', className: 'tile' + (l.id === pickedLogo ? ' is-on' : ''), title: l.label }, [
+      node('img', { src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(l.svg), alt: l.label })]);
+    tile.onclick = () => { pickedLogo = l.id; showLogos(); };
+    return tile;
+  }));
+}
+async function openSiteSettings() {
+  site = await wm.siteConfig(folder);
+  const c = site.config;
+  pickedLogo = c.logo || '';
+  $('site-error').hidden = true;
+  $('cfg-url').value = c.siteUrl || '';
+  $('cfg-url-note').textContent = (site.placeholder ? 'No address set yet, so the search files use www.example.com. ' : '') + `Used in ${site.files.join(', ') || 'the sitemap and robots file'} and the canonical and sharing tags.`;
+  $('cfg-gtm').value = c.gtm || ''; $('cfg-ga4').value = c.ga4 || ''; $('cfg-gsc').value = c.gsc || '';
+  $('cfg-head').value = c.headCode || ''; $('cfg-body').value = c.bodyCode || '';
+  $('cfg-stack').replaceChildren(...Object.entries(stacks).map(([id, st]) => node('option', { value: id, textContent: st.label, selected: id === (c.stack || 'static') })));
+  $('cfg-stack-note').textContent = site.astro ? 'Astro project: ' + site.astro : 'With Astro chosen, the project is written next to the site folder and refreshed every time you save.';
+  $('cfg-research-state').textContent = '';
+  showLogos();
+  showResearch(site.research);
+  $('site-dialog').showModal();
+}
+$('btn-site').onclick = () => openSiteSettings().catch((err) => toast(clean(err), true));
+$('site-close').onclick = () => $('site-dialog').close();
+$('site-save').onclick = async () => {
+  if (dirty && !(await save())) return;
+  $('site-save').disabled = true;
+  try {
+    await wm.setSiteConfig(folder, { siteUrl: $('cfg-url').value, gtm: $('cfg-gtm').value, ga4: $('cfg-ga4').value, gsc: $('cfg-gsc').value, headCode: $('cfg-head').value, bodyCode: $('cfg-body').value, logo: pickedLogo, stack: $('cfg-stack').value });
+    $('site-dialog').close();
+    await loadPage();
+    toast('Site settings saved on every page');
+  } catch (err) { $('site-error').textContent = clean(err); $('site-error').hidden = false; $('site-dialog').scrollTop = 0; }
+  $('site-save').disabled = false;
+};
+$('cfg-export').onclick = async () => {
+  if (dirty && !(await save())) return;
+  $('cfg-export').disabled = true;
+  try { const out = await wm.exportAstro(folder); $('cfg-stack').value = 'astro'; $('cfg-stack-note').textContent = `Astro project written (${out.pages} pages): ${out.dir}`; }
+  catch (err) { $('site-error').textContent = clean(err); $('site-error').hidden = false; }
+  $('cfg-export').disabled = false;
+};
+$('cfg-research').onclick = async () => {
+  $('cfg-research').disabled = true;
+  $('cfg-research-state').textContent = 'Searching and reading competitor websites…';
+  try { showResearch(await wm.research(folder, $('cfg-rivals').value.split(/\s+/).filter(Boolean))); }
+  catch (err) { $('cfg-research-state').textContent = clean(err); }
+  $('cfg-research').disabled = false;
+};
+$('cfg-report').onclick = () => wm.openReport(folder).catch((err) => toast(clean(err), true));
+
 window.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
 });
 
 (async function init() {
-  serverBase = (await wm.getSettings()).serverBase;
+  const appSettings = await wm.getSettings();
+  serverBase = appSettings.serverBase;
+  stacks = appSettings.stacks;
   $('site-name').textContent = folder;
   const pages = await wm.pages(folder);
   if (!pages.includes(page)) page = pages[0];

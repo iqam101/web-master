@@ -26,6 +26,8 @@ How to work:
 Requirements:
 - Design: distinctive and polished, with a colour palette and typography that suit the trade. Sticky header, strong hero with a real photo, clear calls to action, responsive down to 360px, accessible (labels, alt text, contrast, skip link).
 - Every page shares the same header, navigation and footer and has a unique <title> and meta description, Open Graph tags, and LocalBusiness JSON-LD on the home page.
+- Search and AI answers: one <h1> per page, descriptive headings, alt text on every image, a FAQ section on the home page with FAQPage JSON-LD, and answers that state the fact in their first sentence. Do not write sitemap.xml or robots.txt; the app adds them.
+- Speed: no libraries, width and height on images, loading="lazy" below the fold, one stylesheet and one deferred script.
 - Make the phone number a tel: link wherever it appears. Add a floating WhatsApp button (https://wa.me/<digits>) when asked for one.
 - Contact page: contact details, a simple form, and a Google Maps embed (https://www.google.com/maps?q=<name and address>&output=embed).
 - For scroll animations use a class named "reveal" that is only hidden when JavaScript has added a "js" class to <html>, so content is never invisible without scripts.

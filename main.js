@@ -6,13 +6,20 @@ const http = require('http');
 const crypto = require('crypto');
 const { safeJoin } = require('./src/images');
 const { generateTemplateSite } = require('./src/generator/template');
-const { nicheList } = require('./src/generator/presets');
-const { generateAiSite, friendlyError } = require('./src/generator/ai');
+const { nicheList, pickPreset } = require('./src/generator/presets');
+const { generateAiSite } = require('./src/generator/ai');
+const { PROVIDERS, listModels, chat, friendlyError } = require('./src/generator/providers');
+const { writeContent } = require('./src/generator/content-ai');
+const { designList } = require('./src/generator/designs');
+const { STACKS, exportAstro } = require('./src/generator/stack');
+const { runResearch, reportHtml } = require('./src/research');
+const seo = require('./src/generator/seo');
+const logo = require('./src/generator/logo');
 
 // Test hooks (used for automated screenshots only).
 if (process.env.WM_USERDATA) app.setPath('userData', process.env.WM_USERDATA);
 
-const MODELS = { 'claude-opus-5-5': 'Claude Opus 5.5 (best quality)', 'claude-sonnet-5-5': 'Claude Sonnet 5.5 (faster, cheaper)' };
+const MODELS = PROVIDERS.anthropic.models;
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp4': 'video/mp4', '.pdf': 'application/pdf' };
 const IMG_EXT = /\.(jpe?g|png|webp|gif|svg)$/i;
 const REPO = { owner: 'iqam101', repo: 'web-master' };
@@ -36,6 +43,8 @@ function settings() {
     outputDir: process.env.WM_OUTPUT || s.outputDir || defaultOutputDir(),
     model: MODELS[s.model] ? s.model : 'claude-opus-5-5',
     apiKeyEnc: s.apiKeyEnc || '',
+    provider: PROVIDERS[s.provider] ? s.provider : 'anthropic',
+    ai: s.ai || {}, // { [provider]: { keyEnc, model, base } }
     updateTokenEnc: s.updateTokenEnc || '',
     autoCheck: s.autoCheck !== false,
   };
@@ -51,6 +60,37 @@ function encrypt(value) {
   return safeStorage.encryptString(value).toString('base64');
 }
 const apiKey = () => decrypt(settings().apiKeyEnc) || process.env.ANTHROPIC_API_KEY || '';
+// Connection details for one AI provider: { provider, key, model, base }.
+function providerCfg(id) {
+  const s = settings();
+  const meta = PROVIDERS[id];
+  const own = s.ai[id] || {};
+  if (id === 'anthropic') return { provider: id, key: apiKey(), model: s.model, base: '' };
+  return { provider: id, key: decrypt(own.keyEnc), model: own.model || meta.defaultModel, base: meta.fixedBase ? meta.base : (own.base || meta.base) };
+}
+const astroDir = (folder) => safeJoin(settings().outputDir, folder + ' (Astro source)');
+const siteMeta = (folder) => readJson('sites.json', {})[siteDir(folder).toLowerCase()] || {};
+function saveSiteMeta(folder, patch) {
+  const all = readJson('sites.json', {});
+  const key = siteDir(folder).toLowerCase();
+  all[key] = { ...(all[key] || {}), ...patch };
+  writeJson('sites.json', all);
+  return all[key];
+}
+// The logo files for a site, drawn from its saved details. Empty when the details are unknown.
+function logoFiles(meta, id) {
+  if (!id || !meta.details || !meta.details.name) return {};
+  const preset = pickPreset(meta.details, (meta.options || {}).niche);
+  return { logoSvg: logo.mark(id, meta.details.name, preset.palette, preset.key), logoLockup: logo.lockup(id, meta.details.name, preset.palette, preset.key) };
+}
+let astroTimer = null;
+function queueAstro(folder) {
+  clearTimeout(astroTimer);
+  astroTimer = setTimeout(() => {
+    const m = siteMeta(folder);
+    exportAstro(siteDir(folder), astroDir(folder), { name: folder, siteUrl: seo.normaliseUrl((m.config || {}).siteUrl) }).catch(() => {});
+  }, 1500);
+}
 const updateToken = () => decrypt(settings().updateTokenEnc) || process.env.WM_UPDATE_TOKEN || '';
 const hash = (s) => crypto.createHash('md5').update(s.toLowerCase()).digest('hex');
 const siteDir = (folder) => safeJoin(settings().outputDir, folder);
@@ -107,7 +147,7 @@ function listSites() {
       if (!hasThumb) queueThumb(e.name);
       const m = meta[dir.toLowerCase()] || {};
       return {
-        folder: e.name, dir, url: siteUrl(e.name), mode: m.mode || '', created: m.created || fs.statSync(dir).birthtimeMs,
+        folder: e.name, dir, url: siteUrl(e.name), mode: m.mode || '', stack: (m.config || {}).stack || '', created: m.created || fs.statSync(dir).birthtimeMs,
         thumb: hasThumb ? 'file:///' + t.replace(/\\/g, '/') + '?v=' + fs.statSync(t).mtimeMs : '',
       };
     })
@@ -136,6 +176,9 @@ function registerIpc() {
     const s = settings();
     return {
       outputDir: s.outputDir, model: s.model, models: MODELS, hasKey: !!apiKey(), serverBase: `http://127.0.0.1:${port}`,
+      provider: s.provider,
+      providers: Object.entries(PROVIDERS).map(([id, p]) => { const c = providerCfg(id); return { id, label: p.label, keyHelp: p.keyHelp, hasKey: !!c.key, model: c.model, base: c.base, fixedBase: !!p.fixedBase || id === 'anthropic', models: p.models || null }; }),
+      designs: designList(), stacks: STACKS,
       niches: nicheList(), hasUpdateToken: !!updateToken(), autoCheck: s.autoCheck, version: app.getVersion(), packaged: app.isPackaged, repo: `${REPO.owner}/${REPO.repo}`,
     };
   });
@@ -152,12 +195,39 @@ function registerIpc() {
       s.updateTokenEnc = token ? encrypt(token) : '';
     }
     if (typeof patch.autoCheck === 'boolean') s.autoCheck = patch.autoCheck;
+    if (PROVIDERS[patch.provider]) s.provider = patch.provider;
+    // patch.ai: { id, key?, model?, base? } for OpenRouter, Pi Nexus or a custom provider.
+    if (patch.ai && PROVIDERS[patch.ai.id] && patch.ai.id !== 'anthropic') {
+      s.ai = s.ai || {};
+      const own = s.ai[patch.ai.id] = s.ai[patch.ai.id] || {};
+      if (typeof patch.ai.key === 'string') own.keyEnc = patch.ai.key.trim() ? encrypt(patch.ai.key.trim()) : '';
+      if (typeof patch.ai.model === 'string') own.model = patch.ai.model.trim().slice(0, 200);
+      if (typeof patch.ai.base === 'string') {
+        const base = patch.ai.base.trim();
+        if (base && !/^https?:\/\/[^\s]+$/i.test(base)) throw new Error('The API address must start with https://');
+        own.base = base;
+      }
+    }
     writeJson('settings.json', s);
     return true;
   });
   ipcMain.handle('settings:pickDir', async () => {
     const r = await dialog.showOpenDialog(win, { properties: ['openDirectory', 'createDirectory'], defaultPath: settings().outputDir });
     return r.canceled ? '' : r.filePaths[0];
+  });
+
+  ipcMain.handle('ai:models', (_e, id) => listModels(providerCfg(id)));
+  ipcMain.handle('ai:test', async (_e, id) => {
+    const cfg = providerCfg(id);
+    if (!cfg.key) throw new Error('Save an API key first.');
+    try {
+      const reply = await chat(cfg, { system: 'Reply with the single word: ready', user: 'Are you there?', maxTokens: 200 });
+      return `${PROVIDERS[id].label} answered with ${cfg.model}: "${reply.trim().slice(0, 60)}"`;
+    } catch (err) { throw new Error(friendlyError(err)); }
+  });
+  ipcMain.handle('logo:variants', (_e, details, niche) => {
+    const preset = pickPreset(details || {}, niche);
+    return logo.variants((details && details.name) || 'Your Business', preset.palette, preset.key);
   });
 
   ipcMain.handle('sites:list', () => listSites());
@@ -167,12 +237,14 @@ function registerIpc() {
     const r = await dialog.showMessageBox(win, { type: 'warning', buttons: ['Move to Recycle Bin', 'Cancel'], defaultId: 1, cancelId: 1, message: `Delete "${folder}"?`, detail: 'The whole site folder will be moved to the Recycle Bin.' });
     if (r.response !== 0) return false;
     await shell.trashItem(siteDir(folder));
+    if (fs.existsSync(astroDir(folder))) await shell.trashItem(astroDir(folder)).catch(() => {});
     return true;
   });
 
   ipcMain.handle('site:pages', (_e, folder) => walk(siteDir(folder), /\.html?$/i).sort((a, b) => (a.split('/').length - b.split('/').length) || (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b))));
   ipcMain.handle('site:images', (_e, folder) => walk(siteDir(folder), IMG_EXT));
-  ipcMain.handle('site:read', (_e, folder, page) => fs.readFileSync(safeJoin(siteDir(folder), page), 'utf8'));
+  // The editor never sees the tracking code at the end of the page, so it cannot run or be broken there.
+  ipcMain.handle('site:read', (_e, folder, page) => seo.stripBody(fs.readFileSync(safeJoin(siteDir(folder), page), 'utf8')));
   ipcMain.handle('site:save', (_e, folder, page, html) => {
     if (!/\.html?$/i.test(page)) throw new Error('Only HTML pages can be saved');
     const dir = siteDir(folder);
@@ -180,8 +252,10 @@ function registerIpc() {
     // Keep the very first version of every page the editor touches.
     const backup = path.join(app.getPath('userData'), 'backups', hash(dir), page.replace(/[\\/]/g, '__'));
     if (fs.existsSync(target) && !fs.existsSync(backup)) { fs.mkdirSync(path.dirname(backup), { recursive: true }); fs.copyFileSync(target, backup); }
-    fs.writeFileSync(target, html, 'utf8');
+    const config = siteMeta(folder).config || {};
+    fs.writeFileSync(target, seo.injectSnippets(html, config), 'utf8');
     if (page === 'index.html') queueThumb(folder, true);
+    if (config.stack === 'astro') queueAstro(folder);
     return true;
   });
   ipcMain.handle('site:addImage', (_e, folder, name, data) => {
@@ -196,6 +270,57 @@ function registerIpc() {
     return rel;
   });
 
+  // ---------- site settings: web address, tracking code, logo, stack ----------
+  ipcMain.handle('site:config', (_e, folder) => {
+    const m = siteMeta(folder);
+    const dir = siteDir(folder);
+    const home = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+    const preset = m.details ? pickPreset(m.details, (m.options || {}).niche) : null;
+    return {
+      config: m.config || {}, research: m.research || null, mode: m.mode || '',
+      logos: preset && /class="[^"]*\blogo__mark\b/.test(home) ? logo.variants(m.details.name, preset.palette, preset.key) : [],
+      astro: fs.existsSync(astroDir(folder)) ? astroDir(folder) : '', placeholder: !seo.normaliseUrl((m.config || {}).siteUrl),
+      files: ['sitemap.xml', 'robots.txt', 'llms.txt'].filter((f) => fs.existsSync(path.join(dir, f))),
+    };
+  });
+  ipcMain.handle('site:setConfig', async (_e, folder, patch) => {
+    const m = siteMeta(folder);
+    const prev = m.config || {};
+    const next = { ...prev };
+    for (const key of ['siteUrl', 'gtm', 'ga4', 'gsc', 'headCode', 'bodyCode', 'logo', 'stack']) if (typeof patch[key] === 'string') next[key] = patch[key].trim();
+    if (next.siteUrl && !seo.normaliseUrl(next.siteUrl)) throw new Error('That web address does not look right. Use something like www.business.com');
+    if (next.gtm && !/^GTM-[A-Z0-9]{4,12}$/i.test(next.gtm)) throw new Error('A Google Tag Manager ID looks like GTM-ABC1234.');
+    if (next.ga4 && !/^G-[A-Z0-9]{6,14}$/i.test(next.ga4)) throw new Error('A Google Analytics ID looks like G-ABC123DEF4.');
+    if (!STACKS[next.stack]) next.stack = prev.stack || 'static';
+    const result = seo.applyConfig(siteDir(folder), { ...next, ...(next.logo !== prev.logo ? logoFiles(m, next.logo) : {}) }, prev);
+    saveSiteMeta(folder, { config: next });
+    if (next.logo !== prev.logo) queueThumb(folder, true);
+    if (next.stack === 'astro') await exportAstro(siteDir(folder), astroDir(folder), { name: folder, siteUrl: seo.normaliseUrl(next.siteUrl) });
+    return result;
+  });
+  ipcMain.handle('site:exportAstro', async (_e, folder) => {
+    const m = siteMeta(folder);
+    const out = await exportAstro(siteDir(folder), astroDir(folder), { name: folder, siteUrl: seo.normaliseUrl((m.config || {}).siteUrl) });
+    saveSiteMeta(folder, { config: { ...(m.config || {}), stack: 'astro' } });
+    shell.openPath(out.dir);
+    return out;
+  });
+  ipcMain.handle('site:research', async (_e, folder, competitors) => {
+    const m = siteMeta(folder);
+    if (!m.details) throw new Error('This site was not created in Web Master, so its business details are not known.');
+    const research = await runResearch(m.details, { manual: Array.isArray(competitors) ? competitors.slice(0, 8) : [] });
+    saveSiteMeta(folder, { research });
+    return research;
+  });
+  ipcMain.handle('site:report', (_e, folder) => {
+    const m = siteMeta(folder);
+    if (!m.research || !m.research.competitors.length) throw new Error('Run the competitor research first.');
+    const out = path.join(app.getPath('userData'), 'reports', hash(siteDir(folder)) + '.html');
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, reportHtml(folder, m.research));
+    return shell.openPath(out);
+  });
+
   ipcMain.handle('generate:start', async (_e, { details, mode, options }) => {
     if (currentJob) throw new Error('A site is already being generated.');
     const s = settings();
@@ -206,16 +331,36 @@ function registerIpc() {
     const abort = new AbortController();
     currentJob = abort;
     try {
+      const opts = options || {};
+      const config = { siteUrl: seo.normaliseUrl(opts.siteUrl || details.website) ? (opts.siteUrl || details.website) : '', logo: opts.logo || 'square', stack: STACKS[opts.stack] ? opts.stack : 'static' };
+      let research = null;
+      if (opts.research) {
+        research = await runResearch(details, { manual: opts.competitors || [], signal: abort.signal }, log);
+        research.insights.slice(0, 4).forEach((line) => log(line));
+      }
+      if (abort.signal.aborted) throw new Error('Cancelled');
       if (mode === 'ai') {
         const key = apiKey();
-        if (!key) throw new Error('Add your Anthropic API key in Settings to use AI research.');
+        if (!key) throw new Error('Add your Anthropic API key in Settings to use the full AI build.');
         log(`Researching ${details.name} with ${MODELS[s.model]}. This usually takes several minutes.`);
-        await generateAiSite(details, dir, options || {}, log, { apiKey: key, model: s.model, signal: abort.signal });
+        await generateAiSite(details, dir, opts, log, { apiKey: key, model: s.model, signal: abort.signal });
+        seo.applyConfig(dir, config, {});
       } else {
-        await generateTemplateSite(details, dir, options || {}, log);
+        let content = null;
+        if (mode === 'content') {
+          const cfg = providerCfg(s.provider);
+          if (!cfg.key) throw new Error(`Add your ${PROVIDERS[s.provider].label} API key in Settings to use AI-written content.`);
+          log(`Writing with ${PROVIDERS[s.provider].label} (${cfg.model || 'no model chosen'})`);
+          content = await writeContent({ details, preset: pickPreset(details, opts.niche), research, options: opts, cfg, signal: abort.signal }, log);
+        }
+        await generateTemplateSite(details, dir, { ...opts, siteUrl: config.siteUrl, content }, log);
+      }
+      if (config.stack === 'astro') {
+        const out = await exportAstro(dir, astroDir(folder), { name: details.name, siteUrl: seo.normaliseUrl(config.siteUrl) });
+        log(`Astro project written: ${path.basename(out.dir)} (${out.pages} pages)`);
       }
       const meta = readJson('sites.json', {});
-      meta[dir.toLowerCase()] = { mode, created: Date.now(), details };
+      meta[dir.toLowerCase()] = { mode, created: Date.now(), details, options: { niche: opts.niche || '', design: opts.design || 'classic' }, config, research };
       writeJson('sites.json', meta);
       queueThumb(folder, true);
       log('Done.');

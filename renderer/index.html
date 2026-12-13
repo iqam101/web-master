@@ -48,17 +48,43 @@
       <textarea id="brief" spellcheck="false" placeholder="Business name: Bright Smile Dental&#10;Phone: +1 555 010 2030&#10;Address: 12 High Street&#10;Location: Austin Texas, United States&#10;Category: Dentist&#10;Google Maps: https://...&#10;Rating: 4.9&#10;Reviews: 120&#10;&#10;Anything else you type here is passed on as extra instructions."></textarea>
       <h2>3. Choose how to build it</h2>
       <div class="modes">
-        <label class="mode"><input type="radio" name="mode" value="ai"><span><strong>AI research &amp; build</strong><small id="ai-note">Claude researches the business online, finds photos and writes a custom site. Takes several minutes.</small></span></label>
-        <label class="mode"><input type="radio" name="mode" value="template"><span><strong>Quick template</strong><small>Instant site from a built-in industry template. No research, no API cost.</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="template" checked><span><strong>Quick build</strong><small>Instant site from the built-in niche content. No API cost.</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="content"><span><strong>AI-written content</strong><small id="content-note"></small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="ai"><span><strong>Full AI build (Claude)</strong><small id="ai-note"></small></span></label>
       </div>
       <div class="field niche">
-        <label for="niche">Niche for the quick template</label>
+        <label for="niche">Niche</label>
         <select id="niche"></select>
         <small id="niche-note">Each niche comes with its own wording, services, FAQs, blog articles and photos.</small>
+      </div>
+      <div class="field" id="design-field">
+        <label>Design template</label>
+        <div class="tiles" id="designs"></div>
+      </div>
+      <div class="field" id="logo-field">
+        <label>Logo</label>
+        <div class="tiles tiles--logo" id="logos"></div>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="stack">Code stack</label>
+          <select id="stack"></select>
+          <small id="stack-note"></small>
+        </div>
+        <div class="field">
+          <label for="site-url">Web address the site will use</label>
+          <input type="text" id="site-url" placeholder="www.business.com" spellcheck="false">
+          <small>For the sitemap, robots file and search tags. You can set it later.</small>
+        </div>
       </div>
       <div class="checks">
         <label><input type="checkbox" id="opt-blog" checked> Include a blog</label>
         <label><input type="checkbox" id="opt-wa" checked> WhatsApp button</label>
+        <label><input type="checkbox" id="opt-research"> Research competitors</label>
+      </div>
+      <div class="field" id="rivals-field" hidden>
+        <label for="rivals">Competitor websites (optional, one per line)</label>
+        <textarea id="rivals" rows="3" spellcheck="false" placeholder="Leave empty to search by category and city"></textarea>
       </div>
       <button class="btn btn--primary btn--lg" id="btn-generate">Generate website</button>
       <p class="error" id="create-error" hidden></p>
@@ -118,20 +144,13 @@
   </section>
 
   <section class="panel set">
-    <h2>AI research</h2>
+    <h2>AI providers</h2>
     <div class="field">
-      <label for="set-key">Anthropic API key <span class="pill" id="key-state"></span></label>
-      <div class="row">
-        <input type="password" id="set-key" autocomplete="off" placeholder="Paste a new key to replace the saved one">
-        <button class="btn btn--ghost" id="key-save">Save</button>
-        <button class="btn btn--ghost" id="key-clear">Remove</button>
-      </div>
-      <small>Needed for AI research &amp; build. Stored encrypted on this computer. Get one at console.anthropic.com.</small>
+      <label for="set-provider">Provider used for AI-written content</label>
+      <select id="set-provider"></select>
+      <small>Add a key for any provider below. The full AI build always uses Claude, because it needs Claude's web research.</small>
     </div>
-    <div class="field">
-      <label for="set-model">AI model</label>
-      <select id="set-model"></select>
-    </div>
+    <div id="providers"></div>
   </section>
 
   <section class="panel set">

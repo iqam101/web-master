@@ -1,8 +1,8 @@
 {
   "name": "web-master",
   "productName": "Web Master",
-  "version": "0.3.0",
-  "description": "Desktop app that researches a business and generates an editable static demo website.",
+  "version": "0.4.0",
+  "description": "Desktop app that researches a business and its competitors and generates an editable, search-ready demo website.",
   "author": "iqam101",
   "main": "main.js",
   "private": true,
@@ -13,7 +13,7 @@
   "build": {
     "appId": "com.iqam101.webmaster",
     "productName": "Web Master",
-    "copyright": "Copyright © 2026 iqam101",
+    "copyright": "Copyright Â© 2026 iqam101",
     "files": [
       "main.js",
       "preload.js",
