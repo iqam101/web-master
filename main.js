@@ -14,6 +14,7 @@ if (process.env.WM_USERDATA) app.setPath('userData', process.env.WM_USERDATA);
 const MODELS = { 'claude-opus-5-5': 'Claude Opus 5.5 (best quality)', 'claude-sonnet-5-5': 'Claude Sonnet 5.5 (faster, cheaper)' };
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp4': 'video/mp4', '.pdf': 'application/pdf' };
 const IMG_EXT = /\.(jpe?g|png|webp|gif|svg)$/i;
+const REPO = { owner: 'iqam101', repo: 'web-master' };
 
 let win;
 let port = 0;
@@ -34,15 +35,22 @@ function settings() {
     outputDir: process.env.WM_OUTPUT || s.outputDir || defaultOutputDir(),
     model: MODELS[s.model] ? s.model : 'claude-opus-5-5',
     apiKeyEnc: s.apiKeyEnc || '',
+    updateTokenEnc: s.updateTokenEnc || '',
+    autoCheck: s.autoCheck !== false,
   };
 }
-function apiKey() {
-  const enc = settings().apiKeyEnc;
+function decrypt(enc) {
   if (enc && safeStorage.isEncryptionAvailable()) {
     try { return safeStorage.decryptString(Buffer.from(enc, 'base64')); } catch { /* fall through */ }
   }
-  return process.env.ANTHROPIC_API_KEY || '';
+  return '';
 }
+function encrypt(value) {
+  if (!safeStorage.isEncryptionAvailable()) throw new Error('Secure storage is not available on this computer, so it was not saved.');
+  return safeStorage.encryptString(value).toString('base64');
+}
+const apiKey = () => decrypt(settings().apiKeyEnc) || process.env.ANTHROPIC_API_KEY || '';
+const updateToken = () => decrypt(settings().updateTokenEnc) || process.env.WM_UPDATE_TOKEN || '';
 const hash = (s) => crypto.createHash('md5').update(s.toLowerCase()).digest('hex');
 const siteDir = (folder) => safeJoin(settings().outputDir, folder);
 const siteUrl = (folder, page = 'index.html') => `http://127.0.0.1:${port}/${encodeURIComponent(folder)}/${page.split('/').map(encodeURIComponent).join('/')}`;
@@ -125,7 +133,10 @@ function uniqueFolder(name) {
 function registerIpc() {
   ipcMain.handle('settings:get', () => {
     const s = settings();
-    return { outputDir: s.outputDir, model: s.model, models: MODELS, hasKey: !!apiKey(), serverBase: `http://127.0.0.1:${port}` };
+    return {
+      outputDir: s.outputDir, model: s.model, models: MODELS, hasKey: !!apiKey(), serverBase: `http://127.0.0.1:${port}`,
+      hasUpdateToken: !!updateToken(), autoCheck: s.autoCheck, version: app.getVersion(), packaged: app.isPackaged, repo: `${REPO.owner}/${REPO.repo}`,
+    };
   });
   ipcMain.handle('settings:set', (_e, patch) => {
     const s = readJson('settings.json', {});
@@ -133,10 +144,13 @@ function registerIpc() {
     if (MODELS[patch.model]) s.model = patch.model;
     if (typeof patch.apiKey === 'string') {
       const key = patch.apiKey.trim();
-      if (!key) s.apiKeyEnc = '';
-      else if (safeStorage.isEncryptionAvailable()) s.apiKeyEnc = safeStorage.encryptString(key).toString('base64');
-      else throw new Error('Secure storage is not available on this computer, so the key was not saved.');
+      s.apiKeyEnc = key ? encrypt(key) : '';
     }
+    if (typeof patch.updateToken === 'string') {
+      const token = patch.updateToken.trim();
+      s.updateTokenEnc = token ? encrypt(token) : '';
+    }
+    if (typeof patch.autoCheck === 'boolean') s.autoCheck = patch.autoCheck;
     writeJson('settings.json', s);
     return true;
   });
@@ -146,7 +160,7 @@ function registerIpc() {
   });
 
   ipcMain.handle('sites:list', () => listSites());
-  ipcMain.handle('sites:openFolder', (_e, folder) => shell.openPath(siteDir(folder)));
+  ipcMain.handle('sites:openFolder', (_e, folder) => shell.openPath(folder ? siteDir(folder) : settings().outputDir));
   ipcMain.handle('sites:openBrowser', (_e, folder, page) => shell.openExternal(siteUrl(folder, page || 'index.html')));
   ipcMain.handle('sites:trash', async (_e, folder) => {
     const r = await dialog.showMessageBox(win, { type: 'warning', buttons: ['Move to Recycle Bin', 'Cancel'], defaultId: 1, cancelId: 1, message: `Delete "${folder}"?`, detail: 'The whole site folder will be moved to the Recycle Bin.' });
@@ -217,27 +231,62 @@ function registerIpc() {
 
   // ---------- updates (GitHub releases) ----------
   ipcMain.handle('app:version', () => app.getVersion());
-  ipcMain.handle('update:check', async () => {
-    if (!app.isPackaged) return { status: 'dev' };
-    const { autoUpdater } = require('electron-updater');
-    autoUpdater.logger = null;
-    autoUpdater.autoDownload = false;
-    autoUpdater.autoInstallOnAppQuit = true;
+  // Check only: { status: 'current' | 'available' | 'ready' | 'dev' | 'error' }
+  ipcMain.handle('update:check', () => checkForUpdate());
+  // Check, then download the new version inside the app. Ends at 'ready' (restart to install).
+  ipcMain.handle('update:download', async () => {
+    const found = await checkForUpdate();
+    if (found.status !== 'available') return found;
     try {
-      const result = await autoUpdater.checkForUpdates();
-      if (!result || !result.isUpdateAvailable) return { status: 'current', version: app.getVersion() };
-      autoUpdater.removeAllListeners('download-progress');
-      autoUpdater.on('download-progress', (p) => { if (win && !win.isDestroyed()) win.webContents.send('update:progress', Math.round(p.percent)); });
-      await autoUpdater.downloadUpdate();
-      return { status: 'ready', version: result.updateInfo.version };
+      const u = updater();
+      u.removeAllListeners('download-progress');
+      u.on('download-progress', (p) => { if (win && !win.isDestroyed()) win.webContents.send('update:progress', Math.round(p.percent)); });
+      await u.downloadUpdate();
+      readyVersion = found.version;
+      return { status: 'ready', version: found.version };
     } catch (err) {
-      // The repo is private, so the built-in updater cannot read it without a login.
-      // Fall back to the releases page, where a signed-in browser can download the installer.
-      shell.openExternal('https://github.com/iqam101/web-master/releases/latest');
-      return { status: 'manual', message: String(err && err.message || err).split('\n')[0] };
+      return updateError(err);
     }
   });
-  ipcMain.handle('update:install', () => { require('electron-updater').autoUpdater.quitAndInstall(true, true); });
+  ipcMain.handle('update:install', () => { if (readyVersion) require('electron-updater').autoUpdater.quitAndInstall(true, true); });
+  ipcMain.handle('update:openReleases', () => shell.openExternal(`https://github.com/${REPO.owner}/${REPO.repo}/releases/latest`));
+}
+
+// ---------- updates ----------
+let readyVersion = '';
+function updater() {
+  const { autoUpdater } = require('electron-updater');
+  autoUpdater.logger = null;
+  autoUpdater.autoDownload = false;
+  autoUpdater.autoInstallOnAppQuit = true;
+  // The releases live in a private repository, so the saved access token is sent with every request.
+  const token = updateToken();
+  autoUpdater.setFeedURL(token ? { provider: 'github', ...REPO, private: true, token } : { provider: 'github', ...REPO });
+  return autoUpdater;
+}
+function updateError(err) {
+  const raw = String((err && err.message) || err).split('\n')[0];
+  const denied = /\b(401|403|404)\b|not found|bad credentials|authentication/i.test(raw);
+  let message = raw.slice(0, 200);
+  if (denied) {
+    message = updateToken()
+      ? 'GitHub did not accept the update access token. Check that it can read the releases of ' + `${REPO.owner}/${REPO.repo}` + ' and has not expired.'
+      : 'Updates are kept in a private place. Add an update access token below, then check again.';
+  } else if (/ENOTFOUND|ECONNREFUSED|ETIMEDOUT|ERR_INTERNET|ERR_NAME|ERR_NETWORK/i.test(raw)) {
+    message = 'Could not reach GitHub. Check the internet connection and try again.';
+  }
+  return { status: 'error', message, needsToken: denied };
+}
+async function checkForUpdate() {
+  if (readyVersion) return { status: 'ready', version: readyVersion };
+  if (!app.isPackaged) return { status: 'dev', version: app.getVersion() };
+  try {
+    const result = await updater().checkForUpdates();
+    if (!result || !result.isUpdateAvailable) return { status: 'current', version: app.getVersion() };
+    return { status: 'available', version: result.updateInfo.version };
+  } catch (err) {
+    return updateError(err);
+  }
 }
 
 // ---------- window ----------
@@ -272,5 +321,12 @@ app.whenReady().then(async () => {
   await startServer();
   registerIpc();
   await createWindow();
+  // Quiet check a few seconds after start; the header button lights up when there is a new version.
+  if (app.isPackaged && settings().autoCheck && !process.env.WM_SHOT) {
+    setTimeout(async () => {
+      const found = await checkForUpdate();
+      if (found.status === 'available' && win && !win.isDestroyed()) win.webContents.send('update:available', found.version);
+    }, 5000);
+  }
 });
 app.on('window-all-closed', () => app.quit());

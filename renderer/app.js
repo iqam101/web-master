@@ -1,7 +1,7 @@
 'use strict';
 /* global wm, WMBrief */
 const $ = (id) => document.getElementById(id);
-const views = ['home', 'new', 'progress'];
+const views = ['home', 'new', 'progress', 'settings'];
 let settings = {};
 let details = {};
 let lastFolder = '';
@@ -104,24 +104,40 @@ async function generate() {
 }
 
 // ---------- settings ----------
-function openSettings() {
+function pill(id, on) {
+  $(id).textContent = on ? 'saved' : 'not set';
+  $(id).className = 'pill' + (on ? '' : ' off');
+}
+function renderSettings() {
   $('set-dir').value = settings.outputDir;
   $('set-key').value = '';
-  $('key-state').textContent = settings.hasKey ? 'saved' : 'not set';
-  $('key-state').className = 'pill' + (settings.hasKey ? '' : ' off');
+  $('set-token').value = '';
+  pill('key-state', settings.hasKey);
+  pill('token-state', settings.hasUpdateToken);
+  $('set-auto').checked = settings.autoCheck;
   $('set-model').replaceChildren(...Object.entries(settings.models).map(([id, label]) => el('option', { value: id, textContent: label, selected: id === settings.model })));
+  $('upd-title').textContent = `Web Master v${settings.version}`;
+  $('upd-repo').textContent = settings.repo;
+  $('about').textContent = `Web Master v${settings.version}. Sites are plain HTML, CSS and JavaScript saved in the sites folder.`;
   $('settings-error').hidden = true;
-  $('settings').showModal();
 }
-async function saveSettings(patch) {
+function openSettings() { renderSettings(); show('settings'); }
+let toastTimer;
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2200);
+}
+async function saveSettings(patch, done = 'Saved') {
   try {
     await wm.setSettings(patch);
     settings = await wm.getSettings();
-    $('settings').close();
+    renderSettings();
     refreshModes();
-    loadSites();
+    toast(done);
   } catch (err) {
-    $('settings-error').textContent = String(err.message || err);
+    $('settings-error').textContent = String(err.message || err).replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
     $('settings-error').hidden = false;
   }
 }
@@ -139,38 +155,57 @@ $('btn-generate').onclick = generate;
 $('btn-cancel').onclick = () => wm.cancelGenerate();
 $('btn-progress-back').onclick = () => { if (lastFolder) { show('home'); loadSites(); } else show('new'); };
 $('btn-open-editor').onclick = () => { location.href = 'editor.html?folder=' + encodeURIComponent(lastFolder); };
-$('set-pick').onclick = async () => { const dir = await wm.pickDir(); if (dir) $('set-dir').value = dir; };
-$('set-cancel').onclick = () => $('settings').close();
-$('set-clear').onclick = () => saveSettings({ apiKey: '' });
-$('set-save').onclick = () => {
-  const patch = { outputDir: $('set-dir').value, model: $('set-model').value };
-  if ($('set-key').value.trim()) patch.apiKey = $('set-key').value;
-  saveSettings(patch);
-};
+$('set-pick').onclick = async () => { const dir = await wm.pickDir(); if (dir) saveSettings({ outputDir: dir }, 'Sites folder changed'); };
+$('set-open').onclick = () => wm.openFolder('');
+$('set-model').onchange = () => saveSettings({ model: $('set-model').value });
+$('set-auto').onchange = () => saveSettings({ autoCheck: $('set-auto').checked });
+$('key-save').onclick = () => { if ($('set-key').value.trim()) saveSettings({ apiKey: $('set-key').value }, 'API key saved'); };
+$('key-clear').onclick = () => saveSettings({ apiKey: '' }, 'API key removed');
+$('token-save').onclick = () => { if ($('set-token').value.trim()) saveSettings({ updateToken: $('set-token').value }, 'Token saved'); };
+$('token-clear').onclick = () => saveSettings({ updateToken: '' }, 'Token removed');
 wm.onLog((text) => {
   const log = $('log');
   log.append(el('li', { textContent: text }));
   log.scrollTop = log.scrollHeight;
 });
 // ---------- updates ----------
-let updateReady = false;
-const updateBtn = $('btn-update');
-function updateLabel(text, reset) {
-  updateBtn.textContent = text;
-  if (reset) setTimeout(() => { if (!updateReady) { updateBtn.textContent = 'Update app'; updateBtn.title = ''; } }, 6000);
+// One button does the whole job: check, download inside the app, then restart to install.
+let updateState = 'idle'; // idle | busy | ready
+function setUpdate(state, status, button) {
+  updateState = state;
+  $('upd-status').textContent = status;
+  $('upd-check').textContent = button;
+  $('upd-check').disabled = state === 'busy';
+  $('upd-meter').hidden = state !== 'busy';
+  $('btn-update').textContent = state === 'ready' ? button : 'Check for updates';
+  $('btn-update').className = 'btn ' + (state === 'ready' ? 'btn--primary' : 'btn--ghost');
 }
-updateBtn.onclick = async () => {
-  if (updateReady) return wm.installUpdate();
-  updateBtn.disabled = true;
-  updateLabel('Checking…');
-  const res = await wm.checkUpdate();
-  updateBtn.disabled = false;
-  if (res.status === 'ready') { updateReady = true; updateBtn.className = 'btn btn--primary'; updateLabel(`Restart to install v${res.version}`); }
-  else if (res.status === 'current') updateLabel('You\'re up to date', true);
-  else if (res.status === 'dev') updateLabel('Updates work in the installed app', true);
-  else { updateBtn.title = `Installed: v${$('version').textContent.slice(1)}. Download the newest installer from the page that just opened.`; updateLabel('Opened the downloads page', true); }
-};
-wm.onUpdateProgress((pct) => { if (!updateReady) updateBtn.textContent = `Downloading ${pct}%`; });
+async function runUpdate() {
+  if (updateState === 'ready') return wm.installUpdate();
+  if (updateState === 'busy') return;
+  $('upd-bar').style.width = '0';
+  setUpdate('busy', 'Looking for a new version…', 'Checking…');
+  const res = await wm.downloadUpdate();
+  if (res.status === 'ready') setUpdate('ready', `Version ${res.version} is downloaded. Restart the app to finish installing it.`, `Restart to install v${res.version}`);
+  else if (res.status === 'current') setUpdate('idle', `You have the newest version (v${res.version}).`, 'Check for updates');
+  else if (res.status === 'dev') setUpdate('idle', 'This is the development copy. Updates install in the installed app.', 'Check for updates');
+  else setUpdate('idle', res.message || 'The update could not be downloaded.', 'Try again');
+}
+$('upd-check').onclick = runUpdate;
+$('btn-update').onclick = () => { openSettings(); runUpdate(); };
+wm.onUpdateProgress((pct) => {
+  if (updateState !== 'busy') return;
+  $('upd-status').textContent = `Downloading the new version… ${pct}%`;
+  $('upd-check').textContent = `Downloading ${pct}%`;
+  $('upd-bar').style.width = pct + '%';
+});
+wm.onUpdateAvailable((version) => {
+  if (updateState !== 'idle') return;
+  $('btn-update').textContent = `Update to v${version}`;
+  $('btn-update').className = 'btn btn--primary';
+  $('upd-status').textContent = `Version ${version} is available.`;
+  $('upd-check').textContent = `Update to v${version}`;
+});
 wm.appVersion().then((v) => { $('version').textContent = 'v' + v; });
 
 wm.onSitesChanged(() => { if (!$('view-home').hidden) loadSites(); });
@@ -179,6 +214,7 @@ wm.onSitesChanged(() => { if (!$('view-home').hidden) loadSites(); });
   settings = await wm.getSettings();
   renderFields();
   refreshModes();
-  show(new URLSearchParams(location.search).get('view') || 'home');
+  const view = new URLSearchParams(location.search).get('view') || 'home';
+  if (view === 'settings') openSettings(); else show(view);
   loadSites();
 })();

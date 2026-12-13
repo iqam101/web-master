@@ -11,7 +11,7 @@
   <div class="brand"><span class="brand__mark">W</span> Web Master</div>
   <div class="bar__actions">
     <span class="muted version" id="version"></span>
-    <button class="btn btn--ghost" id="btn-update">Update app</button>
+    <button class="btn btn--ghost" id="btn-update">Check for updates</button>
     <button class="btn btn--ghost" id="btn-settings">Settings</button>
     <button class="btn btn--primary" id="btn-new">+ Create a site</button>
   </div>
@@ -81,28 +81,68 @@
 </main>
 
 <!-- Settings -->
-<dialog id="settings">
-  <form method="dialog" class="settings">
-    <h2>Settings</h2>
-    <label>Where sites are saved
-      <div class="row"><input type="text" id="set-dir" readonly><button type="button" class="btn btn--ghost" id="set-pick">Change…</button></div>
-    </label>
-    <label>Anthropic API key <span class="pill" id="key-state"></span>
-      <input type="password" id="set-key" autocomplete="off" placeholder="Paste a new key to replace the saved one">
-      <small>Needed for AI research &amp; build. Stored encrypted on this computer. Get one at console.anthropic.com.</small>
-    </label>
-    <label>AI model
-      <select id="set-model"></select>
-    </label>
-    <p class="error" id="settings-error" hidden></p>
-    <div class="row row--end">
-      <button type="button" class="btn btn--ghost" id="set-clear">Remove saved key</button>
-      <span class="spacer"></span>
-      <button type="button" class="btn btn--ghost" id="set-cancel">Cancel</button>
-      <button type="button" class="btn btn--primary" id="set-save">Save</button>
+<main class="view view--narrow" id="view-settings" hidden>
+  <div class="view__head">
+    <div>
+      <button class="link" data-go="home">&larr; Back to sites</button>
+      <h1>Settings</h1>
     </div>
-  </form>
-</dialog>
+  </div>
+  <p class="error" id="settings-error" hidden></p>
+
+  <section class="panel set">
+    <h2>Updates</h2>
+    <div class="update">
+      <div>
+        <div class="update__title" id="upd-title">Web Master</div>
+        <div class="muted" id="upd-status">Click the button to look for a new version.</div>
+        <div class="meter" id="upd-meter" hidden><span id="upd-bar"></span></div>
+      </div>
+      <button class="btn btn--primary" id="upd-check">Check for updates</button>
+    </div>
+    <label class="check"><input type="checkbox" id="set-auto"> Look for updates each time the app starts</label>
+    <div class="field">
+      <label for="set-token">Update access token <span class="pill" id="token-state"></span></label>
+      <div class="row">
+        <input type="password" id="set-token" autocomplete="off" placeholder="Paste a GitHub token to replace the saved one">
+        <button class="btn btn--ghost" id="token-save">Save</button>
+        <button class="btn btn--ghost" id="token-clear">Remove</button>
+      </div>
+      <small>New versions are kept in the private GitHub repository <span id="upd-repo"></span>. The app needs a GitHub fine-grained token that can read that repository (Contents: read-only) to download them. Stored encrypted on this computer.</small>
+    </div>
+  </section>
+
+  <section class="panel set">
+    <h2>Sites folder</h2>
+    <div class="field">
+      <label for="set-dir">Where sites are saved</label>
+      <div class="row"><input type="text" id="set-dir" readonly><button class="btn btn--ghost" id="set-pick">Change…</button><button class="btn btn--ghost" id="set-open">Open</button></div>
+    </div>
+  </section>
+
+  <section class="panel set">
+    <h2>AI research</h2>
+    <div class="field">
+      <label for="set-key">Anthropic API key <span class="pill" id="key-state"></span></label>
+      <div class="row">
+        <input type="password" id="set-key" autocomplete="off" placeholder="Paste a new key to replace the saved one">
+        <button class="btn btn--ghost" id="key-save">Save</button>
+        <button class="btn btn--ghost" id="key-clear">Remove</button>
+      </div>
+      <small>Needed for AI research &amp; build. Stored encrypted on this computer. Get one at console.anthropic.com.</small>
+    </div>
+    <div class="field">
+      <label for="set-model">AI model</label>
+      <select id="set-model"></select>
+    </div>
+  </section>
+
+  <section class="panel set">
+    <h2>About</h2>
+    <p class="muted" id="about"></p>
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
 
 <script src="brief.js"></script>
 <script src="app.js"></script>
