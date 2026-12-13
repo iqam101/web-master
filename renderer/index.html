@@ -101,15 +101,7 @@
       <button class="btn btn--primary" id="upd-check">Check for updates</button>
     </div>
     <label class="check"><input type="checkbox" id="set-auto"> Look for updates each time the app starts</label>
-    <div class="field">
-      <label for="set-token">Update access token <span class="pill" id="token-state"></span></label>
-      <div class="row">
-        <input type="password" id="set-token" autocomplete="off" placeholder="Paste a GitHub token to replace the saved one">
-        <button class="btn btn--ghost" id="token-save">Save</button>
-        <button class="btn btn--ghost" id="token-clear">Remove</button>
-      </div>
-      <small>New versions are kept in the private GitHub repository <span id="upd-repo"></span>. The app needs a GitHub fine-grained token that can read that repository (Contents: read-only) to download them. Stored encrypted on this computer.</small>
-    </div>
+    <small class="muted">New versions come from github.com/<span id="upd-repo"></span> and install inside the app.</small>
   </section>
 
   <section class="panel set">

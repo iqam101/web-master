@@ -271,7 +271,7 @@ function updateError(err) {
   if (denied) {
     message = updateToken()
       ? 'GitHub did not accept the update access token. Check that it can read the releases of ' + `${REPO.owner}/${REPO.repo}` + ' and has not expired.'
-      : 'Updates are kept in a private place. Add an update access token below, then check again.';
+      : 'The update could not be read from GitHub. Try again in a few minutes.';
   } else if (/ENOTFOUND|ECONNREFUSED|ETIMEDOUT|ERR_INTERNET|ERR_NAME|ERR_NETWORK/i.test(raw)) {
     message = 'Could not reach GitHub. Check the internet connection and try again.';
   }

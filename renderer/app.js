@@ -111,9 +111,7 @@ function pill(id, on) {
 function renderSettings() {
   $('set-dir').value = settings.outputDir;
   $('set-key').value = '';
-  $('set-token').value = '';
   pill('key-state', settings.hasKey);
-  pill('token-state', settings.hasUpdateToken);
   $('set-auto').checked = settings.autoCheck;
   $('set-model').replaceChildren(...Object.entries(settings.models).map(([id, label]) => el('option', { value: id, textContent: label, selected: id === settings.model })));
   $('upd-title').textContent = `Web Master v${settings.version}`;
@@ -161,8 +159,6 @@ $('set-model').onchange = () => saveSettings({ model: $('set-model').value });
 $('set-auto').onchange = () => saveSettings({ autoCheck: $('set-auto').checked });
 $('key-save').onclick = () => { if ($('set-key').value.trim()) saveSettings({ apiKey: $('set-key').value }, 'API key saved'); };
 $('key-clear').onclick = () => saveSettings({ apiKey: '' }, 'API key removed');
-$('token-save').onclick = () => { if ($('set-token').value.trim()) saveSettings({ updateToken: $('set-token').value }, 'Token saved'); };
-$('token-clear').onclick = () => saveSettings({ updateToken: '' }, 'Token removed');
 wm.onLog((text) => {
   const log = $('log');
   log.append(el('li', { textContent: text }));
