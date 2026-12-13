@@ -258,7 +258,7 @@ function updater() {
   const { autoUpdater } = require('electron-updater');
   autoUpdater.logger = null;
   autoUpdater.autoDownload = false;
-  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.autoInstallOnAppQuit = !process.env.WM_SHOT; // never install from an automated test run
   // The releases live in a private repository, so the saved access token is sent with every request.
   const token = updateToken();
   autoUpdater.setFeedURL(token ? { provider: 'github', ...REPO, private: true, token } : { provider: 'github', ...REPO });
