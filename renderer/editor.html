@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Web Master — Editor</title>
+<link rel="stylesheet" href="../node_modules/grapesjs/dist/css/grapes.min.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body class="editor">
+<header class="bar">
+  <div class="bar__actions">
+    <button class="btn btn--ghost" id="btn-back">&larr; Sites</button>
+    <strong id="site-name"></strong>
+    <select id="page-select" title="Page"></select>
+  </div>
+  <div class="bar__actions devices">
+    <button class="btn btn--ghost is-active" data-device="Desktop">Desktop</button>
+    <button class="btn btn--ghost" data-device="Tablet">Tablet</button>
+    <button class="btn btn--ghost" data-device="Mobile">Mobile</button>
+  </div>
+  <div class="bar__actions">
+    <button class="btn btn--ghost" id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+    <button class="btn btn--ghost" id="btn-redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+    <button class="btn btn--ghost" id="btn-folder">Folder</button>
+    <button class="btn btn--ghost" id="btn-preview" title="Open this page in your browser">Preview</button>
+    <button class="btn btn--primary" id="btn-save">Save</button>
+  </div>
+</header>
+<div class="workspace">
+  <aside class="side">
+    <div class="tabs"><button class="is-active" data-tab="blocks">Add</button><button data-tab="layers">Layers</button></div>
+    <div class="side__body" id="blocks"></div>
+    <div class="side__body" id="layers" hidden></div>
+  </aside>
+  <div class="stage"><div id="gjs"></div><div class="toast" id="toast" hidden></div></div>
+  <aside class="side side--right">
+    <div class="tabs"><button class="is-active" data-tab="styles">Design</button><button data-tab="traits">Settings</button></div>
+    <div class="side__body" id="styles"><p class="hint" id="style-hint">Click anything on the page to select it. Double-click text to edit it, or an image to swap it. Drag items from the left to add them.</p></div>
+    <div class="side__body" id="traits" hidden></div>
+  </aside>
+</div>
+<script src="../node_modules/grapesjs/dist/grapes.min.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

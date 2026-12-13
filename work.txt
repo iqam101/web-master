@@ -1,0 +1,7 @@
+I need to build a desktop app that can create coded websites , just by adding details of a practice
+Like i will drop the below details then the app should research more and gather details then generate websites and store in a location
+The websites are built in teh same stack that are in the folder location that I have mentioned in the chat
+
+The apps ui should be very simple , also like canva drag and drop and edit the app also can feature that so if needed it can be done through the app itself , it should look like a no code website but its interior and backend is complety coded as this is like an app that creates websites that we can show to clients as demos, 
+
+Examples sites are in location - C:\Users\NewGen\Downloads\Websites

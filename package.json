@@ -1,0 +1,52 @@
+{
+  "name": "web-master",
+  "productName": "Web Master",
+  "version": "0.1.0",
+  "description": "Desktop app that researches a business and generates an editable static demo website.",
+  "author": "iqam101",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "com.iqam101.webmaster",
+    "productName": "Web Master",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "artifactName": "Web-Master-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Web Master"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "iqam101",
+      "repo": "web-master"
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "electron-updater": "^6.8.11",
+    "grapesjs": "^0.23.9"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

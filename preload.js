@@ -1,0 +1,27 @@
+'use strict';
+const { contextBridge, ipcRenderer } = require('electron');
+
+const call = (channel) => (...args) => ipcRenderer.invoke(channel, ...args);
+
+contextBridge.exposeInMainWorld('wm', {
+  getSettings: call('settings:get'),
+  setSettings: call('settings:set'),
+  pickDir: call('settings:pickDir'),
+  listSites: call('sites:list'),
+  openFolder: call('sites:openFolder'),
+  openBrowser: call('sites:openBrowser'),
+  trashSite: call('sites:trash'),
+  pages: call('site:pages'),
+  images: call('site:images'),
+  readPage: call('site:read'),
+  savePage: call('site:save'),
+  addImage: call('site:addImage'),
+  generate: call('generate:start'),
+  cancelGenerate: call('generate:cancel'),
+  appVersion: call('app:version'),
+  checkUpdate: call('update:check'),
+  installUpdate: call('update:install'),
+  onUpdateProgress: (fn) => ipcRenderer.on('update:progress', (_e, pct) => fn(pct)),
+  onLog: (fn) => ipcRenderer.on('generate:log', (_e, text) => fn(text)),
+  onSitesChanged: (fn) => ipcRenderer.on('sites:changed', () => fn()),
+});

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: http://127.0.0.1:* data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Web Master</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="brand__mark">W</span> Web Master</div>
+  <div class="bar__actions">
+    <span class="muted version" id="version"></span>
+    <button class="btn btn--ghost" id="btn-update">Update app</button>
+    <button class="btn btn--ghost" id="btn-settings">Settings</button>
+    <button class="btn btn--primary" id="btn-new">+ Create a site</button>
+  </div>
+</header>
+
+<!-- Home: all sites -->
+<main class="view" id="view-home">
+  <div class="view__head">
+    <div>
+      <h1>Your sites</h1>
+      <p class="muted" id="home-sub"></p>
+    </div>
+  </div>
+  <div class="grid" id="sites"></div>
+  <div class="empty" id="empty" hidden>
+    <h2>No sites yet</h2>
+    <p>Paste a business's details and get a complete, editable website in minutes.</p>
+    <button class="btn btn--primary" data-go="new">+ Create your first site</button>
+  </div>
+</main>
+
+<!-- Create -->
+<main class="view" id="view-new" hidden>
+  <div class="view__head">
+    <div>
+      <button class="link" data-go="home">&larr; Back to sites</button>
+      <h1>Create a site</h1>
+      <p class="muted">Paste whatever you have about the business. The fields fill in automatically and you can correct them.</p>
+    </div>
+  </div>
+  <div class="create">
+    <section class="panel">
+      <h2>1. Paste the details</h2>
+      <textarea id="brief" spellcheck="false" placeholder="Business name: Bright Smile Dental&#10;Phone: +1 555 010 2030&#10;Address: 12 High Street&#10;Location: Austin Texas, United States&#10;Category: Dentist&#10;Google Maps: https://...&#10;Rating: 4.9&#10;Reviews: 120&#10;&#10;Anything else you type here is passed on as extra instructions."></textarea>
+      <h2>3. Choose how to build it</h2>
+      <div class="modes">
+        <label class="mode"><input type="radio" name="mode" value="ai"><span><strong>AI research &amp; build</strong><small id="ai-note">Claude researches the business online, finds photos and writes a custom site. Takes several minutes.</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="template"><span><strong>Quick template</strong><small>Instant site from a built-in industry template. No research, no API cost.</small></span></label>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="opt-blog" checked> Include a blog</label>
+        <label><input type="checkbox" id="opt-wa" checked> WhatsApp button</label>
+      </div>
+      <button class="btn btn--primary btn--lg" id="btn-generate">Generate website</button>
+      <p class="error" id="create-error" hidden></p>
+    </section>
+    <section class="panel">
+      <h2>2. Check the details</h2>
+      <div class="fields" id="fields"></div>
+    </section>
+  </div>
+</main>
+
+<!-- Progress -->
+<main class="view" id="view-progress" hidden>
+  <div class="progress">
+    <div class="spinner" id="spinner"></div>
+    <h1 id="progress-title">Building the site…</h1>
+    <p class="muted" id="progress-sub">You can leave this window open and carry on with other work.</p>
+    <ol class="log" id="log"></ol>
+    <div class="progress__actions">
+      <button class="btn btn--ghost" id="btn-cancel">Cancel</button>
+      <button class="btn btn--ghost" id="btn-progress-back" hidden>Back</button>
+      <button class="btn btn--primary" id="btn-open-editor" hidden>Open in editor</button>
+    </div>
+  </div>
+</main>
+
+<!-- Settings -->
+<dialog id="settings">
+  <form method="dialog" class="settings">
+    <h2>Settings</h2>
+    <label>Where sites are saved
+      <div class="row"><input type="text" id="set-dir" readonly><button type="button" class="btn btn--ghost" id="set-pick">Change…</button></div>
+    </label>
+    <label>Anthropic API key <span class="pill" id="key-state"></span>
+      <input type="password" id="set-key" autocomplete="off" placeholder="Paste a new key to replace the saved one">
+      <small>Needed for AI research &amp; build. Stored encrypted on this computer. Get one at console.anthropic.com.</small>
+    </label>
+    <label>AI model
+      <select id="set-model"></select>
+    </label>
+    <p class="error" id="settings-error" hidden></p>
+    <div class="row row--end">
+      <button type="button" class="btn btn--ghost" id="set-clear">Remove saved key</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn--ghost" id="set-cancel">Cancel</button>
+      <button type="button" class="btn btn--primary" id="set-save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="brief.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
